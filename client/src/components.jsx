@@ -1,6 +1,7 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useStore } from './store.jsx';
+import { formatPrice } from './api.js';
 
 export function Logo({ compact = false }) {
   return (
@@ -71,15 +72,13 @@ export function ListingCard({ item }) {
   );
 }
 
-import { formatPrice } from './api.js';
-
 export function Layout({ children }) {
   const { user, cartCount, logout } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as const });
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   const handleLogout = async () => {
