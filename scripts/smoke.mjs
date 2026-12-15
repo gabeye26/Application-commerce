@@ -240,7 +240,6 @@ try {
     JSON.stringify(usersList.data).includes('password_hash') === false,
   );
 
-  const promote = await call('PATCH', `/api/admin/users/${dupe.data?.user?.id ?? ''}`, { cookie: ownerCookie, body: { role: 'vendeur' } });
   const targetUser = usersList.data.users.find((u) => u.email === 'autre@kandrevo.test');
   const promoteReal = await call('PATCH', `/api/admin/users/${targetUser.id}`, {
     cookie: ownerCookie,
@@ -249,7 +248,7 @@ try {
   check(
     'Le propriétaire promeut un client en vendeur (boutique créée)',
     promoteReal.status === 200 && promoteReal.data.user.role === 'vendeur',
-    JSON.stringify(promoteReal.data) + JSON.stringify(promote.status),
+    JSON.stringify(promoteReal.data),
   );
 
   const demoteOwner = await call('PATCH', `/api/admin/users/${ownerLogin.data.user.id}`, {
