@@ -1,0 +1,31 @@
+{
+  "name": "kandrevo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KANDREVO - plateforme de commerce et de services (produits, services, commandes, espaces client/vendeur, administration proprietaire)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.js",
+    "dev": "vite",
+    "dev:server": "node server/index.js",
+    "test": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^11.10.0",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}
