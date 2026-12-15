@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
@@ -108,16 +109,21 @@ export function verifyPassword(password, hash) {
 function seedSuperAdmin(db) {
   const email = (process.env.SUPER_ADMIN_EMAIL || '').trim().toLowerCase();
   const password = process.env.SUPER_ADMIN_PASSWORD || '';
-  if (!email || !password) return null;
+  if (!email) return null;
 
   const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
   if (existing) {
-    db.prepare("UPDATE users SET role = 'super_admin', is_active = 1, password_hash = ? WHERE id = ?").run(
-      hashPassword(password),
-      existing.id,
-    );
+    if (password) {
+      db.prepare("UPDATE users SET role = 'super_admin', is_active = 1, password_hash = ? WHERE id = ?").run(
+        hashPassword(password),
+        existing.id,
+      );
+    } else {
+      db.prepare("UPDATE users SET role = 'super_admin', is_active = 1 WHERE id = ?").run(existing.id);
+    }
     return existing.id;
   }
+  if (!password) return null;
   const info = db
     .prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, 'super_admin')")
     .run('Propriétaire KANDREVO', email, hashPassword(password));
@@ -202,6 +208,8 @@ function seedDemo(db) {
   const shopCount = db.prepare('SELECT COUNT(*) AS n FROM shops').get().n;
   if (shopCount > 0) return;
 
+  // Les boutiques de demonstration sont des vitrines de contenu : leurs
+  // comptes ne doivent permettre aucune connexion (mot de passe aleatoire).
   const insertUser = db.prepare(
     "INSERT INTO users (name, email, password_hash, role, phone) VALUES (?, ?, ?, 'vendeur', ?)",
   );
@@ -217,8 +225,8 @@ function seedDemo(db) {
       const userId = Number(
         insertUser.run(
           entry.owner.name,
-          entry.owner.email,
-          hashPassword('Demo1234!'),
+          `demo+${entry.owner.email}`,
+          hashPassword(crypto.randomUUID() + crypto.randomUUID()),
           entry.shop.phone,
         ).lastInsertRowid,
       );
@@ -234,11 +242,6 @@ function seedDemo(db) {
       for (const l of entry.listings) {
         insertListing.run(shopId, l[0], l[1], l[2], l[3], l[4], l[5]);
       }
-    }
-    if (process.env.SEED_DEMO_CLIENT !== 'false') {
-      db.prepare(
-        "INSERT INTO users (name, email, password_hash, role, phone) VALUES (?, ?, ?, 'client', ?)",
-      ).run('Client Démo', 'client@kandrevo.com', hashPassword('Demo1234!'), '+221 77 000 0099');
     }
   });
   tx();
