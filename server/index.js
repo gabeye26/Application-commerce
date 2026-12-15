@@ -356,14 +356,14 @@ export function createApp({ db } = {}) {
     const stats = database
       .prepare(
         `SELECT
-           (SELECT COUNT(*) FROM listings WHERE shop_id = @shop) AS listings,
-           (SELECT COUNT(*) FROM listings WHERE shop_id = @shop AND is_active = 1) AS active_listings,
-           (SELECT COUNT(*) FROM order_items WHERE shop_id = @shop) AS items_sold,
+           (SELECT COUNT(*) FROM listings WHERE shop_id = ?1) AS listings,
+           (SELECT COUNT(*) FROM listings WHERE shop_id = ?1 AND is_active = 1) AS active_listings,
+           (SELECT COUNT(*) FROM order_items WHERE shop_id = ?1) AS items_sold,
            (SELECT COALESCE(SUM(unit_price * quantity), 0) FROM order_items
-              WHERE shop_id = @shop AND status != 'annulee') AS revenue,
-           (SELECT COUNT(*) FROM order_items WHERE shop_id = @shop AND status = 'en_attente') AS pending`,
+              WHERE shop_id = ?1 AND status != 'annulee') AS revenue,
+           (SELECT COUNT(*) FROM order_items WHERE shop_id = ?1 AND status = 'en_attente') AS pending`,
       )
-      .get({ shop: shop.id });
+      .get(shop.id);
 
     const recentItems = database
       .prepare(
