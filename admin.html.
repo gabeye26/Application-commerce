@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANDREVO - Super Admin</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f4f6;color:#20312d}
+header{background:#123c32;color:white;padding:22px}
+header h1{color:#f5c542;margin:0}
+main{padding:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.card strong{display:block;font-size:26px;color:#16734d;margin-top:10px}
+section{background:white;margin-top:18px;padding:18px;border-radius:12px}
+h2{color:#16734d}
+button{background:#16734d;color:white;border:0;padding:12px;border-radius:7px}
+input{padding:12px;width:90%;margin:6px 0;border:1px solid #ccc;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>KANDREVO</h1>
+<p>ESPACE SUPER ADMINISTRATEUR</p>
+</header>
+<main>
+<h2>Tableau de bord général</h2>
+<div class="cards">
+<div class="card">Utilisateurs<strong>0</strong></div>
+<div class="card">Vendeurs<strong>0</strong></div>
+<div class="card">Commandes<strong>0</strong></div>
+<div class="card">Paiements<strong>0 FCFA</strong></div>
+</div>
+<section>
+<h2>Gestion des utilisateurs</h2>
+<p>Consulter et gérer les comptes clients.</p>
+<button>Gérer les utilisateurs</button>
+</section>
+<section>
+<h2>Gestion des vendeurs</h2>
+<p>Contrôler les boutiques et les vendeurs.</p>
+<button>Gérer les vendeurs</button>
+</section>
+<section>
+<h2>Gestion des commandes</h2>
+<p>Suivre les commandes de la plateforme.</p>
+<button>Voir les commandes</button>
+</section>
+<section>
+<h2>Gestion des paiements</h2>
+<p>Suivre les transactions en FCFA.</p>
+<button>Voir les paiements</button>
+</section>
+<section>
+<h2>Paramètres généraux</h2>
+<p>Administration de KANDREVO.</p>
+<button>Paramètres</button>
+</section>
+</main>
+<footer style="text-align:center;padding:20px">KANDREVO © 2026</footer>
+</body>
+</html>
