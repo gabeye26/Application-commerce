@@ -6,33 +6,140 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Connexion KANDREVO</title>
 <style>
-body{font-family:Arial;background:#edf2ef;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh}
-.box{background:white;padding:28px;border-radius:15px;width:85%;max-width:380px;box-shadow:0 4px 15px #ccc}
-h1{color:#16734d;text-align:center}
-p{text-align:center;color:#555}
-input,select{width:100%;padding:13px;margin:9px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:7px}
-button{width:100%;padding:14px;background:#16734d;color:white;border:0;border-radius:7px;font-size:16px}
+body {
+  font-family: Arial;
+  background: #edf2ef;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+.box {
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  width: 85%;
+  max-width: 380px;
+  box-shadow: 0 4px 15px #ccc;
+}
+h1 { color: #16734d; text-align: center; }
+p { text-align: center; color: #555; }
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background: #16734d;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#message { margin-top: 15px; }
 </style>
 </head>
 <body>
 <div class="box">
 <h1>KANDREVO</h1>
 <p>Bienvenue sur votre espace de connexion</p>
-<form onsubmit="event.preventDefault();alert('La connexion sécurisée sera activée après installation du serveur KANDREVO.');">
+
+<form id="loginForm">
 <label>Type de compte</label>
-<select required>
+<select id="accountType" required>
 <option value="">Choisir votre compte</option>
-<option>Client</option>
-<option>Vendeur</option>
-<option>Super Administrateur</option>
+<option value="client">Client</option>
+<option value="vendeur">Vendeur</option>
+<option value="super_admin">Super Administrateur</option>
 </select>
+
 <label>Adresse e-mail</label>
-<input type="email" placeholder="Votre adresse e-mail" required>
+<input id="email" type="email"
+placeholder="Votre adresse e-mail" required>
+
 <label>Mot de passe</label>
-<input type="password" placeholder="Votre mot de passe" required>
-<button type="submit">Se connecter</button>
+<input id="password" type="password"
+placeholder="Votre mot de passe" required>
+
+<button id="loginButton" type="submit">
+Se connecter
+</button>
 </form>
+
+<p id="message" role="status"></p>
 <p>© 2026 KANDREVO</p>
 </div>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const supabase = createClient(
+  'https://igxlnaenrwlkenigjnqf.supabase.co',
+  'COLLER_ICI_VOTRE_CLE_SB_PUBLISHABLE'
+);
+
+const form = document.getElementById('loginForm');
+const message = document.getElementById('message');
+const button = document.getElementById('loginButton');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  button.disabled = true;
+  message.textContent = 'Connexion en cours...';
+
+  try {
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const selectedRole = document.getElementById('accountType').value;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    const user = data.user;
+
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('id, full_name, role')
+      .eq('id', user.id)
+      .single();
+
+    if (profileError || !profile) {
+      await supabase.auth.signOut();
+      throw new Error('Profil introuvable. Contactez l’administrateur.');
+    }
+
+    if (profile.role !== selectedRole) {
+      await supabase.auth.signOut();
+      throw new Error('Type de compte incorrect.');
+    }
+
+    message.textContent = 'Connexion réussie !';
+
+    if (profile.role === 'super_admin') {
+      window.location.href = 'admin.html';
+    } else {
+      window.location.href = 'index.html';
+    }
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
 </body>
 </html>
