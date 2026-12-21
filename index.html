@@ -14,10 +14,21 @@ h2{color:#1E8BD6}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
 .card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd;border-top:4px solid #FFD700}
 .card strong{display:block;font-size:25px;color:#1E8BD6;margin-top:10px}
-button{background:#3BA7E8;color:white;border:0;padding:13px 20px;border-radius:8px;margin-top:15px}
+button{background:#3BA7E8;color:white;border:0;padding:13px 20px;border-radius:8px;margin-top:15px;cursor:pointer}
 nav{background:white;padding:15px;display:flex;gap:15px;flex-wrap:wrap;border-bottom:3px solid #FFD700}
 nav a{color:#1E8BD6;text-decoration:none;font-weight:bold}
 footer{text-align:center;padding:25px;color:#777}
+/* STORY */
+.stories{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
+.story{flex:0 0 auto;text-align:center;width:72px;cursor:pointer}
+.story img,.story video{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;background:#ddd}
+.story.add img{border:3px dashed #1E8BD6;display:flex;align-items:center;justify-content:center;font-size:28px;color:#1E8BD6;background:white}
+.story span{font-size:11px;display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column}
+.viewer.active{display:flex}
+.viewer img,.viewer video{max-width:92vw;max-height:75vh;border-radius:12px}
+.viewer p{color:white}
+.viewer button{margin:5px}
 </style>
 </head>
 <body>
@@ -32,6 +43,17 @@ footer{text-align:center;padding:25px;color:#777}
 <a href="#admin">Administration</a>
 </nav>
 <main id="accueil">
+<h2>Stories - 24h</h2>
+<div class="stories" id="stories">
+  <div class="story add" onclick="document.getElementById('file').click()">
+    <img src="" alt="+" onerror="this.style.display='none'"><div style="width:64px;height:64px;border-radius:50%;border:3px dashed #1E8BD6;background:white;font-size:30px;color:#1E8BD6;display:flex;align-items:center;justify-content:center;margin:auto">+</div>
+    <span>Ma Story</span>
+  </div>
+</div>
+<input type="file" id="file" accept="image/*,video/*" hidden>
+<input type="text" id="storyName" placeholder="Ton nom / nom boutique" style="padding:12px;width:100%;border-radius:8px;border:1px solid #ccc;margin-top:5px">
+<p style="font-size:12px;color:#777">Les stories disparaissent après 24h.</p>
+
 <h2>Bienvenue sur KANDREVO</h2>
 <p>Une plateforme pour acheter, vendre et gérer vos activités commerciales.</p>
 <section class="cards">
@@ -55,5 +77,53 @@ footer{text-align:center;padding:25px;color:#777}
 </section>
 </main>
 <footer>© 2026 KANDREVO - Tous droits réservés</footer>
+
+<div class="viewer" id="viewer">
+  <div id="viewerMedia"></div>
+  <p id="viewerName"></p>
+  <p id="viewerTime" style="font-size:12px;color:#FFD700"></p>
+  <div><button onclick="closeViewer()">Fermer</button></div>
+</div>
+
+<script>
+let stories = JSON.parse(localStorage.getItem('kandrevo_stories')||'[]');
+stories = stories.filter(s => Date.now() - s.time < 24*60*60*1000);
+localStorage.setItem('kandrevo_stories', JSON.stringify(stories));
+
+function render(){
+  const box = document.getElementById('stories');
+  box.querySelectorAll('.story:not(.add)').forEach(e=>e.remove());
+  stories.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='story';
+    d.onclick=()=>openViewer(i);
+    const left = 24 - Math.floor((Date.now()-s.time)/3600000);
+    if(s.type.startsWith('video')) d.innerHTML=`<video src="${s.data}" muted></video><span>${s.name}</span><span style="color:#888">${left}h restantes</span>`;
+    else d.innerHTML=`<img src="${s.data}"><span>${s.name}</span><span style="color:#888">${left}h restantes</span>`;
+    box.appendChild(d);
+  });
+}
+document.getElementById('file').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const name=document.getElementById('storyName').value.trim()||'KANDREVO';
+    stories.unshift({name, data:r.result, type:f.type, time:Date.now()});
+    localStorage.setItem('kandrevo_stories', JSON.stringify(stories));
+    render();
+  };
+  r.readAsDataURL(f);
+});
+function openViewer(i){
+  const s=stories[i];
+  const left = 24 - Math.floor((Date.now()-s.time)/3600000);
+  document.getElementById('viewerName').textContent=s.name;
+  document.getElementById('viewerTime').textContent='Expire dans '+left+'h - 24h max';
+  document.getElementById('viewerMedia').innerHTML = s.type.startsWith('video') ? `<video src="${s.data}" controls autoplay style="max-width:92vw"></video>` : `<img src="${s.data}">`;
+  document.getElementById('viewer').classList.add('active');
+}
+function closeViewer(){ document.getElementById('viewer').classList.remove('active'); document.getElementById('viewerMedia').innerHTML=''; }
+render();
+</script>
 </body>
 </html>
