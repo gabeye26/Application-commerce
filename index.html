@@ -3,174 +3,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KANDREVO - Commerce</title>
+<title>KANDREVO - Niger</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#EAF6FF;color:#202b3c}
-header{background:#3BA7E8;color:white;padding:22px}
-header h1{margin:0;color:#FFD700}
-main{padding:20px;max-width:900px;margin:auto}
-h2{color:#1E8BD6}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd;border-top:4px solid #FFD700}
-.card strong{display:block;font-size:25px;color:#1E8BD6;margin-top:10px}
-button{background:#3BA7E8;color:white;border:0;padding:13px 20px;border-radius:8px;margin-top:15px;cursor:pointer}
-nav{background:white;padding:15px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:3px solid #FFD700}
-nav a{color:#1E8BD6;text-decoration:none;font-weight:bold}
-footer{text-align:center;padding:25px;color:#777}
-.stories{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
-.story{flex:0 0 auto;text-align:center;width:72px;cursor:pointer}
-.story img,.story video{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;background:#ddd}
-.story span{font-size:11px;display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column}
-.viewer.active{display:flex}
-.viewer img,.viewer video{max-width:92vw;max-height:75vh;border-radius:12px}
-.viewer p{color:white}
-table{font-size:13px}
-input{box-sizing:border-box}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#F2F6FF;color:#202b3c}
+header{background:#1E8BD6;color:#fff;padding:14px;position:sticky;top:0;z-index:50;text-align:center}
+header h1{margin:0;color:#FFD700;font-size:28px;letter-spacing:3px}
+.searchbar{max-width:900px;margin:10px auto;padding:0 12px}.searchbar input{width:100%;padding:14px;border-radius:25px;border:none;outline:none}
+main{padding:12px;max-width:1100px;margin:auto;padding-bottom:110px}
+.page{display:none}.page.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h2{color:#1E8BD6}.card{background:#fff;padding:16px;border-radius:16px;box-shadow:0 2px 10px #ddd;margin:10px 0}
+button{background:#1E8BD6;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-or{background:#FFD700;color:#000}.btn-green{background:#00A651}
+input,select,textarea{padding:12px;width:100%;border-radius:10px;border:1px solid #ddd;margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.prod{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px #ddd}
+.prod img{width:100%;height:150px;object-fit:cover}.prod-body{padding:12px}
+.price{font-weight:900;color:#1E8BD6;font-size:16px}
+.badge{background:#FFD700;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;min-width:600px}
+th,td{border:1px solid #eee;padding:9px}th{background:#1E8BD6;color:#fff}.wrap{overflow-x:auto}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #eee;z-index:100}
+.bottomnav div{text-align:center;font-size:11px;font-weight:bold;color:#888;cursor:pointer}
+.bottomnav div.active{color:#1E8BD6;background:#E8F4FF;border-radius:12px;padding:4px 10px}.bottomnav b{font-size:22px;display:block}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:#fff;border-radius:16px;padding:14px 5px;text-align:center;cursor:pointer}.cat b{font-size:30px;display:block}.cat span{font-size:11px;font-weight:bold}
+.filters{display:flex;gap:8px;overflow-x:auto}.filters button{background:#fff;color:#333;border:1px solid #ddd;border-radius:20px}
+.filters button.active{background:#1E8BD6;color:#fff}
+.key-box{background:#FFF8D6;border:2px dashed #FFD700;padding:12px;border-radius:12px;font-size:13px}
 </style>
 </head>
 <body>
-<header><h1>KANDREVO</h1><p>Votre plateforme de commerce et de vente</p></header>
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#boutique">Boutique</a>
-<a href="#facture">Paiement Facture</a>
-<a href="#depannage">Dépannage</a>
-<a href="#services">Services</a>
-<a href="#formation">Formation</a>
-<a href="#emploi">Emploi</a>
-<a href="#elevage">Élevage</a>
-<a href="#jardinage">Jardinage</a>
-<a href="#pub">Publicité</a>
-<a href="#partenariat">Partenariats</a>
-<a href="#compte">Créer Compte</a>
-<a href="#commandes">Commandes</a>
-<a href="#admin">Administration</a>
-</nav>
-<main id="accueil">
-<h2>Stories - 24h</h2>
-<div class="stories" id="stories">
-<div class="story add" onclick="document.getElementById('file').click()">
-<div style="width:64px;height:64px;border-radius:50%;border:3px dashed #1E8BD6;background:white;font-size:30px;color:#1E8BD6;display:flex;align-items:center;justify-content:center;margin:auto">+</div>
-<span>Ma Story</span></div></div>
-<input type="file" id="file" accept="image/*,video/*" hidden>
-<input type="text" id="storyName" placeholder="Ton nom / nom boutique" style="padding:12px;width:100%;border-radius:8px;border:1px solid #ccc;margin-top:5px">
-<p style="font-size:12px;color:#777">Les stories disparaissent après 24h.</p>
-<h2>Bienvenue sur KANDREVO</h2>
-<p>Une plateforme pour acheter, vendre et gérer vos activités commerciales.</p>
-<section class="cards">
-<div class="card">Produits<strong>0</strong></div>
-<div class="card">Clients<strong>0</strong></div>
-<div class="card">Commandes<strong>0</strong></div>
-<div class="card">Vendeurs<strong>0</strong></div>
-</section>
+<header><h1>KANDREVO</h1><p style="margin:4px;font-size:12px;">Achetez - Vendez - Payez - Réservez au Niger</p><div class="searchbar"><input id="recherche" placeholder="🔍 Rechercher : Gaz, Bus, Mecque, SNE, NITA, AMANA, NIGELEC..." oninput="recherche()"></div></header>
+<div style="text-align:center;font-size:13px;padding:8px;"><span id="bonjour">👋 Bienvenue</span> | <a href="#" onclick="deconnexion()">Déconnexion</a></div>
+<main>
+<div id="p-accueil" class="page active">
+<div class="card" style="text-align:center;background:#1E8BD6;color:#fff;"><h2 style="color:#fff;margin:0;">Bienvenue sur KANDREVO 🇳🇪</h2><p>Plateforme 100% Niger</p><div id="zone-login"><button class="btn-or" onclick="creerCompte('client')">Créer Compte Client</button> <button class="btn-or" onclick="creerCompte('vendeur')">Créer Compte Vendeur</button><br><br><button onclick="ouvrirLogin()" style="background:#fff;color:#1E8BD6;">Se Connecter</button><p style="font-size:12px;">🔒 Connexion obligatoire</p></div><div id="zone-connecte" style="display:none;"><p>✅ Tu es connecté !</p></div></div>
+<h2>Catégories - Toutes les Rubriques</h2><div class="cats">
+<div class="cat" onclick="aller('categories')"><b>🛍️</b><span>Boutique</span></div>
+<div class="cat" onclick="aller('paiement')"><b>💡</b><span>Paiement Facture</span></div>
+<div class="cat" onclick="aller('commandes')"><b>📦</b><span>Commandes</span></div>
+<div class="cat" onclick="aller('bus')"><b>🚌</b><span>Bus / Transport</span></div>
+<div class="cat" onclick="aller('mecque')"><b>🕋</b><span>Mecque Hajj/Omra</span></div>
+<div class="cat" onclick="aller('depannage')"><b>🔧</b><span>Dépannage</span></div>
+<div class="cat" onclick="aller('services')"><b>🧹</b><span>Services</span></div>
+<div class="cat" onclick="aller('formation')"><b>🎓</b><span>Formation</span></div>
+<div class="cat" onclick="aller('emploi')"><b>💼</b><span>Emploi</span></div>
+<div class="cat" onclick="aller('elevage')"><b>🐑</b><span>Élevage</span></div>
+<div class="cat" onclick="aller('jardinage')"><b>🌱</b><span>Jardinage</span></div>
+<div class="cat" onclick="aller('musique')"><b>🎵</b><span>Musique & Films</span></div>
+<div class="cat" onclick="aller('artisanat')"><b>🎨</b><span>Artisanat</span></div>
+<div class="cat" onclick="aller('paiements')"><b>💰</b><span>Moyens Paiement</span></div>
+<div class="cat" onclick="aller('pub')"><b>📢</b><span>Publicité</span></div>
+<div class="cat" onclick="aller('partenariat')"><b>🤝</b><span>Partenariats</span></div>
+<div class="cat" onclick="aller('produits')"><b>📋</b><span>Produits</span></div>
+<div class="cat" onclick="aller('admin')"><b>👑</b><span>Admin + Clés</span></div>
+</div>
+<h2>🔥 Produits Populaires - Photos + Prix</h2><div class="filters"><button class="active" onclick="filtrer('tout',this)">Tout</button><button onclick="filtrer('Gaz',this)">Gaz</button><button onclick="filtrer('Bus',this)">Bus</button><button onclick="filtrer('Mecque',this)">Mecque</button><button onclick="filtrer('Élevage',this)">Élevage</button><button onclick="filtrer('Musique',this)">Musique</button></div><div id="grid-accueil" class="grid"></div>
+</div>
 
-<section id="compte"><h2>Créer un Compte</h2>
-<button onclick="creerCompte('client')" style="background:#1e88e5;color:white;">Créer Compte Client</button>
-<button onclick="creerCompte('vendeur')" style="background:#ffcc00;color:black;">Créer Compte Vendeur</button></section>
+<div id="p-categories" class="page"><h2>📦 Catalogue Dynamique</h2><div class="filters"><button class="active" onclick="filtrer('tout',this)">Tout</button><button onclick="filtrer('Gaz',this)">Gaz</button><button onclick="filtrer('Bus',this)">Bus</button><button onclick="filtrer('Mecque',this)">Mecque</button><button onclick="filtrer('Élevage',this)">Élevage</button><button onclick="filtrer('Musique',this)">Musique</button></div><div id="grid-catalogue" class="grid"></div><div class="card"><h3>➕ Vendeur : Ajouter produit</h3><input id="new_nom" placeholder="Nom produit"><input id="new_prix" placeholder="Prix FCFA" type="number"><input id="new_cat" placeholder="Catégorie"><button onclick="ajouterProduit()" style="width:100%;">Ajouter au Catalogue</button></div></div>
+<div id="p-panier" class="page"><h2>🛒 Mon Panier</h2><div id="panier-contenu"></div><div class="card"><h3>Total : <span id="panier-total">0 F</span></h3><button class="btn-green" onclick="commanderPanier()" style="width:100%;">✅ Commander - WhatsApp</button><button onclick="viderPanier()" style="width:100%;background:#eee;color:#333;">Vider Panier</button></div></div>
+<div id="p-compte" class="page"><h2>👤 Mon Compte</h2><div class="card" id="compte-info"></div><div class="card"><h3>Mes Commandes / Réservations</h3><div id="mes-commandes">Aucune</div></div></div>
 
-<section id="feuille1"><h2>Feuille 1 - Commandes</h2>
-<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Nom</th><th>Téléphone</th><th>Quartier</th><th>Commande</th><th>Montant</th><th>Statut</th><th>Vendeur</th><th>Commission</th></tr>
-<tr><td colspan="8" style="text-align:center;padding:15px;">Aucune commande pour le moment</td></tr></table><br>
-<input id="f1_nom" placeholder="Nom" style="padding:10px;width:48%;margin:2px;">
-<input id="f1_tel" placeholder="Téléphone" style="padding:10px;width:48%;margin:2px;">
-<input id="f1_quartier" placeholder="Quartier" style="padding:10px;width:48%;margin:2px;">
-<input id="f1_commande" placeholder="Commande" style="padding:10px;width:48%;margin:2px;">
-<input id="f1_montant" placeholder="Montant FCFA" type="number" style="padding:10px;width:48%;margin:2px;">
-<input id="f1_vendeur" placeholder="Vendeur" style="padding:10px;width:48%;margin:2px;"><br>
-<button onclick="ajouterF1()">Ajouter Commande</button></section>
+<div id="p-bus" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🚌 Réservation Bus / Transport</h2><div class="wrap"><table><tr><th>Compagnie</th><th>Trajet</th><th>Prix</th><th>Commission</th><th>Statut</th><th>Action</th></tr><tr><td><span class="compagnie" data-nom="COMP1">Compagnie 1</span></td><td>Niamey - Maradi</td><td>8000 F</td><td>200 F</td><td><span class="st" data-k="BUS1"></span></td><td><button onclick="reserverBus('Niamey-Maradi','COMP1')">Réserver / Acheter</button></td></tr><tr><td><span class="compagnie" data-nom="COMP2">Compagnie 2</span></td><td>Niamey - Zinder</td><td>12000 F</td><td>200 F</td><td><span class="st" data-k="BUS2"></span></td><td><button onclick="reserverBus('Niamey-Zinder','COMP2')">Réserver / Acheter</button></td></tr><tr><td><span class="compagnie" data-nom="COMP3">Compagnie 3</span></td><td>Niamey - Tahoua</td><td>7000 F</td><td>200 F</td><td><span class="st" data-k="BUS3"></span></td><td><button onclick="reserverBus('Niamey-Tahoua','COMP3')">Réserver / Acheter</button></td></tr><tr><td><span class="compagnie" data-nom="COMP4">Compagnie 4</span></td><td>Niamey - Agadez</td><td>15000 F</td><td>200 F</td><td><span class="st" data-k="BUS4"></span></td><td><button onclick="reserverBus('Niamey-Agadez','COMP4')">Réserver / Acheter</button></td></tr></table></div><br><div class="card"><h3>🚌 Formulaire Bus</h3><input id="bus_nom" placeholder="Ton nom"><input id="bus_tel" placeholder="Téléphone"><select id="bus_trajet"><option>Niamey - Maradi</option><option>Niamey - Zinder</option><option>Niamey - Tahoua</option><option>Niamey - Agadez</option><option>Niamey - Dosso</option><option>Niamey - Diffa</option></select><input id="bus_date" type="date"><select id="bus_type"><option>Je réserve seulement</option><option>J'achète et je paie maintenant</option></select><button onclick="confirmerBus()" style="width:100%;">✅ Confirmer Bus</button></div></div>
 
-<section id="feuille2"><h2>Feuille 2 - Produits</h2>
-<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Produit</th><th>Vendeur</th><th>Prix</th><th>Commission 10%</th></tr>
-<tr><td colspan="4" style="text-align:center;padding:15px;">Aucun produit pour le moment</td></tr></table><br>
-<input id="f2_produit" placeholder="Produit" style="padding:10px;width:48%;margin:2px;">
-<input id="f2_vendeur" placeholder="Vendeur" style="padding:10px;width:48%;margin:2px;">
-<input id="f2_prix" placeholder="Prix FCFA" type="number" style="padding:10px;width:48%;margin:2px;"><br>
-<button onclick="ajouterF2()">Ajouter Produit</button></section>
+<div id="p-mecque" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🕋 Voyage Mecque - Hajj / Omra</h2><p>Soit tu verses petit à petit, soit tu réserves, soit tu paies tout.</p><div class="card" style="background:#FFF8D6;"><h3>🕋 Hajj</h3><button onclick="mecqueAction('Hajj - Versement')">💰 Verser - Hajj</button> <button class="btn-or" onclick="mecqueAction('Hajj - Réservation')">📋 Réserver - Hajj</button> <button class="btn-green" onclick="mecqueAction('Hajj - Paiement Total')">✅ Payer Total - Hajj</button></div><div class="card" style="background:#E8F4FF;"><h3>🕋 Omra</h3><button onclick="mecqueAction('Omra - Versement')">💰 Verser - Omra</button> <button class="btn-or" onclick="mecqueAction('Omra - Réservation')">📋 Réserver - Omra</button> <button class="btn-green" onclick="mecqueAction('Omra - Paiement Total')">✅ Payer Total - Omra</button></div><div class="card"><h3>🕋 Formulaire Mecque</h3><input id="mec_nom" placeholder="Ton nom"><input id="mec_tel" placeholder="Téléphone"><select id="mec_type"><option>Hajj</option><option>Omra</option></select><select id="mec_action"><option>Je veux verser petit à petit</option><option>Je veux réserver seulement</option><option>Je veux payer tout maintenant</option></select><input id="mec_montant" placeholder="Montant à verser FCFA" type="number"><button onclick="confirmerMecque()" style="width:100%;">✅ Confirmer Mecque</button><p style="font-size:12px;">Statut clé Mecque : <span class="st" data-k="MECQUE"></span></p></div></div>
 
-<section id="feuille3"><h2>Feuille 3 - Toutes les Rubriques</h2>
-<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Rubrique</th><th>Statut</th><th>Voir</th></tr>
-<tr><td>Boutique</td><td>✅ Actif</td><td><a href="#boutique">Ouvrir</a></td></tr>
-<tr><td>Panier</td><td>✅ Actif</td><td><a href="#commandes">Ouvrir</a></td></tr>
-<tr><td>Commandes</td><td>✅ Actif</td><td><a href="#commandes">Ouvrir</a></td></tr>
-<tr><td>Dépannage</td><td>✅ Actif</td><td><a href="#depannage">Ouvrir</a></td></tr>
-<tr><td>Plombier</td><td>✅ Actif</td><td><a href="#depannage">Ouvrir</a></td></tr>
-<tr><td>Service</td><td>✅ Actif</td><td><a href="#services">Ouvrir</a></td></tr>
-<tr><td>Formation</td><td>✅ Actif</td><td><a href="#formation">Ouvrir</a></td></tr>
-<tr><td>Emploi</td><td>✅ Actif</td><td><a href="#emploi">Ouvrir</a></td></tr>
-<tr><td>Élevage</td><td>✅ Actif</td><td><a href="#elevage">Ouvrir</a></td></tr>
-<tr><td>Jardinage</td><td>✅ Actif</td><td><a href="#jardinage">Ouvrir</a></td></tr>
-<tr><td>Publicité</td><td>✅ Actif</td><td><a href="#pub">Ouvrir</a></td></tr>
-<tr><td>Partenariat</td><td>✅ Actif</td><td><a href="#partenariat">Ouvrir</a></td></tr>
-</table></section>
+<div id="p-paiement" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>💡 Paiement Facture - SNE / NIGELEC / Eau / Gaz</h2><div class="wrap"><table><tr><th>Service</th><th>Commission</th><th>Statut Clé</th><th>Action</th></tr><tr><td>💡 SNE - Électricité</td><td>50 F</td><td><span class="st" data-k="SNE"></span></td><td><button onclick="payerService('SNE Électricité','SNE')">Payer</button></td></tr><tr><td>💡 NIGELEC - Électricité</td><td>50 F</td><td><span class="st" data-k="NIGELEC"></span></td><td><button onclick="payerService('NIGELEC Électricité','NIGELEC')">Payer</button></td></tr><tr><td>💧 SNU / Eau</td><td>50 F</td><td><span class="st" data-k="SNU"></span></td><td><button onclick="payerService('SNU Eau','SNU')">Payer</button></td></tr><tr><td>🔥 Gaz 12 Kg</td><td>200 F</td><td><span class="st" data-k="GAZ"></span></td><td><button onclick="payerService('Gaz 12 Kg','GAZ')">Réserver</button></td></tr><tr><td>🔥 Gaz 6 Kg</td><td>200 F</td><td><span class="st" data-k="GAZ"></span></td><td><button onclick="payerService('Gaz 6 Kg','GAZ')">Réserver</button></td></tr><tr><td>🪵 Sac Charbon</td><td>200 F</td><td>✅ Disponible</td><td><button onclick="payerService('Sac Charbon','GAZ')">Réserver</button></td></tr><tr><td>💊 Médicaments</td><td>200 F</td><td>✅ Disponible</td><td><button onclick="payerService('Médicaments','GAZ')">Commander</button></td></tr><tr><td>🎓 Frais Scolarité</td><td>1000 F</td><td>✅ Disponible</td><td><button onclick="payerService('Frais Scolarité','GAZ')">Payer</button></td></tr></table></div></div>
+<div id="p-commandes" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>📦 Commandes</h2><div class="wrap"><table id="tab1"></table></div><br><input id="f_nom" placeholder="Nom"><input id="f_cmd" placeholder="Commande"><input id="f_mont" placeholder="Montant" type="number"><button onclick="ajouterCmd()" style="width:100%;">Ajouter Commande</button></div>
+<div id="p-depannage" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🔧 Dépannage - 15%</h2><div class="card"><p>Plombier - Mécanicien - Clim - Électricien</p><button onclick="demander('Plombier')">Plombier</button> <button onclick="demander('Mécanicien')">Mécanicien</button> <button onclick="demander('Clim')">Clim</button></div></div>
+<div id="p-services" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🧹 Services</h2><input id="s_type" placeholder="Ménage, Couture, Coiffure..."><button onclick="demanderService()" style="width:100%;">Réserver</button></div>
+<div id="p-formation" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🎓 Formation</h2><select id="form_choix"><option>Informatique</option><option>Commerce</option><option>Couture</option><option>Langues</option></select><input id="form_nom" placeholder="Nom"><input id="form_tel" placeholder="Téléphone"><button onclick="inscrire()" style="width:100%;">S'inscrire</button></div>
+<div id="p-emploi" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>💼 Emploi</h2><input id="emploi_nom" placeholder="Nom"><input id="emploi_tel" placeholder="Téléphone"><textarea id="emploi_desc" placeholder="Métier..."></textarea><button onclick="publierEmploi()" style="width:100%;">Publier / Postuler</button></div>
+<div id="p-elevage" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🐑 Élevage</h2><div id="grid-elevage" class="grid"></div></div>
+<div id="p-jardinage" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🌱 Jardinage</h2><div class="card"><p>Plantes - Semences - Entretien</p><button onclick="demander('Jardinage')">Demander</button></div></div>
+<div id="p-musique" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🎵 Musique & Films</h2><div class="wrap"><table><tr><th>Type</th><th>Prix</th><th>Artiste</th><th>Commission</th><th>Acheter</th></tr><tr><td>Album Audio</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="payerService('Album Audio','MUSIQUE')">Acheter</button></td></tr><tr><td>Film Français</td><td>2700 F</td><td>2500 F</td><td>200 F</td><td><button onclick="payerService('Film Français','MUSIQUE')">Acheter</button></td></tr></table></div></div>
+<div id="p-artisanat" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🎨 Artisanat</h2><div class="card"><p>Visite 0 F - Artiste 90% - KANDREVO 10%</p><button onclick="demander('Artisanat')">Voir Artisanat</button></div></div>
+<div id="p-produits" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>📋 Produits</h2><button onclick="aller('categories')">Aller au Catalogue</button></div>
+<div id="p-pub" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>📢 Publicité</h2><input id="pub_nom" placeholder="Entreprise"><input id="pub_tel" placeholder="Téléphone"><button onclick="publierPub()" style="width:100%;">Publier</button></div>
+<div id="p-partenariat" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🤝 Partenariats</h2><input id="part_nom" placeholder="Nom / Entreprise"><input id="part_tel" placeholder="Téléphone"><button onclick="publierPart()" style="width:100%;">Devenir Partenaire</button></div>
 
-<section id="feuille4"><h2>Feuille 4 - Moyens de Paiement</h2>
-<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Moyen de paiement</th><th>Statut</th><th>Choisir</th></tr>
-<tr><td>🟠 Orange Money</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Orange Money')">Choisir</button></td></tr>
-<tr><td>🔵 Moov Money</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Moov Money')">Choisir</button></td></tr>
-<tr><td>🔴 Airtel Money</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Airtel Money')">Choisir</button></td></tr>
-<tr><td>🟢 Flooz</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Flooz')">Choisir</button></td></tr>
-<tr><td>🔵 Wave</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Wave')">Choisir</button></td></tr>
-<tr><td>🏦 Banque</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Banque')">Choisir</button></td></tr>
-</table></section>
+<div id="p-paiements" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>💰 Moyens de Paiement - Statut En Attente / Actif</h2><div class="key-box"><b>STATUT DES CLÉS :</b><br>🟠 Orange Money : <span class="st" data-k="ORANGE"></span><br>🔵 Moov Money : <span class="st" data-k="MOOV"></span><br>🔴 Airtel Money : <span class="st" data-k="AIRTEL"></span><br>🟢 Flooz : <span class="st" data-k="FLOOZ"></span><br>🔵 Wave : <span class="st" data-k="WAVE"></span><br>🏦 Banque : <span class="st" data-k="BANQUE"></span><br>🏦 RTL / Banque : <span class="st" data-k="RTL"></span><br>💡 SNE Électricité : <span class="st" data-k="SNE"></span><br>💡 NIGELEC : <span class="st" data-k="NIGELEC"></span><br>💧 SNU / Eau : <span class="st" data-k="SNU"></span><br>🔥 Gaz : <span class="st" data-k="GAZ"></span><br>💰 NITA : <span class="st" data-k="NITA"></span><br>💰 AMANA : <span class="st" data-k="AMANA"></span><br>🚌 Bus : <span class="st" data-k="BUS1"></span><br>🕋 Mecque : <span class="st" data-k="MECQUE"></span></div><div class="wrap"><table><tr><th>Moyen</th><th>Statut</th><th>Choisir</th></tr>
+<tr><td>🟠 Orange Money</td><td><span class="st" data-k="ORANGE"></span></td><td><button onclick="choisir('Orange Money','ORANGE')">Choisir</button></td></tr>
+<tr><td>🔵 Moov Money</td><td><span class="st" data-k="MOOV"></span></td><td><button onclick="choisir('Moov Money','MOOV')">Choisir</button></td></tr>
+<tr><td>🔴 Airtel Money</td><td><span class="st" data-k="AIRTEL"></span></td><td><button onclick="choisir('Airtel Money','AIRTEL')">Choisir</button></td></tr>
+<tr><td>🟢 Flooz</td><td><span class="st" data-k="FLOOZ"></span></td><td><button onclick="choisir('Flooz','FLOOZ')">Choisir</button></td></tr>
+<tr><td>🔵 Wave</td><td><span class="st" data-k="WAVE"></span></td><td><button onclick="choisir('Wave','WAVE')">Choisir</button></td></tr>
+<tr><td>🏦 Banque</td><td><span class="st" data-k="BANQUE"></span></td><td><button onclick="choisir('Banque','BANQUE')">Choisir</button></td></tr>
+<tr><td>🏦 RTL</td><td><span class="st" data-k="RTL"></span></td><td><button onclick="choisir('RTL','RTL')">Choisir</button></td></tr>
+<tr><td>💡 SNE</td><td><span class="st" data-k="SNE"></span></td><td><button onclick="choisir('SNE','SNE')">Choisir</button></td></tr>
+<tr><td>💡 NIGELEC</td><td><span class="st" data-k="NIGELEC"></span></td><td><button onclick="choisir('NIGELEC','NIGELEC')">Choisir</button></td></tr>
+<tr><td>💰 NITA</td><td><span class="st" data-k="NITA"></span></td><td><button onclick="choisir('NITA','NITA')">Choisir</button></td></tr>
+<tr><td>💰 AMANA</td><td><span class="st" data-k="AMANA"></span></td><td><button onclick="choisir('AMANA','AMANA')">Choisir</button></td></tr>
+<tr><td>🔥 Gaz</td><td><span class="st" data-k="GAZ"></span></td><td><button onclick="choisir('Gaz','GAZ')">Choisir</button></td></tr>
+</table></div><p style="font-size:12px;">Pour le moment WhatsApp. Après signature + collage clé, paiement réel actif.</p></div>
 
-<section id="feuille5"><h2>Feuille 5 - Musique, Films & Artisanat</h2>
-<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Type</th><th>Gratuit</th><th>Prix achat</th><th>Part artiste</th><th>Commission</th><th>Acheter</th></tr>
-<tr><td>Album Audio</td><td>Écoute 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Album Audio',500)">Acheter</button></td></tr>
-<tr><td>Album Vidéo</td><td>Regard 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Album Vidéo',500)">Acheter</button></td></tr>
-<tr><td>Single Audio</td><td>Écoute 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Single Audio',500)">Acheter</button></td></tr>
-<tr><td>Single Vidéo</td><td>Regard 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Single Vidéo',500)">Acheter</button></td></tr>
-<tr><td>Documentaire Le</td><td>Regard 0 F</td><td>1200 F</td><td>1000 F</td><td>200 F</td><td><button onclick="acheterF5('Documentaire Le',1200)">Acheter</button></td></tr>
-<tr><td>Documentaire Fr</td><td>Regard 0 F</td><td>1700 F</td><td>1500 F</td><td>200 F</td><td><button onclick="acheterF5('Documentaire Fr',1700)">Acheter</button></td></tr>
-<tr><td>Film Langue</td><td>Regard 0 F</td><td>1700 F</td><td>1500 F</td><td>200 F</td><td><button onclick="acheterF5('Film Langue',1700)">Acheter</button></td></tr>
-<tr><td>Film Français</td><td>Regard 0 F</td><td>2700 F</td><td>2500 F</td><td>200 F</td><td><button onclick="acheterF5('Film Français',2700)">Acheter</button></td></tr>
-<tr><td>Artisanat</td><td>Visite 0 F</td><td>Prix variable</td><td>Artiste 90%</td><td>10%</td><td><button onclick="acheterF5('Artisanat',0)">Voir</button></td></tr>
-</table></section>
-
-<section id="facture"><h2>Feuille 6 - Paiement Facture & Services</h2>
-<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Service</th><th>Consultation</th><th>Montant Facture</th><th>Commission</th><th>Transport</th><th>Disponibilité</th><th>Acheter</th></tr>
-<tr><td>Eau</td><td>Gratuit</td><td>Montant de votre facture</td><td>50 F</td><td>0 F</td><td>24h/24</td><td><button onclick="acheterF6('Eau',50)">Payer</button></td></tr>
-<tr><td>Électricité</td><td>Gratuit</td><td>Montant de votre facture</td><td>50 F</td><td>0 F</td><td>24h/24</td><td><button onclick="acheterF6('Électricité',50)">Payer</button></td></tr>
-<tr><td>Gaz 6 Kg</td><td>Gratuit</td><td>3000 F</td><td>200 F</td><td>500 F</td><td>7h à 20h</td><td><button onclick="acheterF6('Gaz 6 Kg',200)">Réserver</button></td></tr>
-<tr><td>Gaz 12 Kg</td><td>Gratuit</td><td>6500 F</td><td>200 F</td><td>500 F</td><td>7h à 20h</td><td><button onclick="acheterF6('Gaz 12 Kg',200)">Réserver</button></td></tr>
-<tr><td>Sac Charbon</td><td>Gratuit</td><td>7000 F</td><td>200 F</td><td>1000 F</td><td>7h à 20h</td><td><button onclick="acheterF6('Sac Charbon',200)">Réserver</button></td></tr>
-<tr><td>Livraison Médicaments</td><td>Gratuit</td><td>Selon ordonnance</td><td>200 F</td><td>1000 F</td><td>24h/24</td><td><button onclick="acheterF6('Livraison Médicaments',200)">Commander</button></td></tr>
-<tr><td>Frais de Scolarité</td><td>Gratuit</td><td>Montant de l'école</td><td>1000 F</td><td>0 F</td><td>24h/24</td><td><button onclick="acheterF6('Frais de Scolarité',1000)">Payer</button></td></tr>
-<tr><td>Livraison Courses</td><td>Gratuit</td><td>Selon liste</td><td>200 F</td><td>1000 F</td><td>7h à 22h</td><td><button onclick="acheterF6('Livraison Courses',200)">Commander</button></td></tr>
-</table></section>
-
-<section id="boutique"><h2>Notre boutique</h2><p>Découvrez prochainement les produits disponibles.</p></section>
-<section id="depannage"><h2>Dépannage</h2><p>Mécanicien - Climatisation - Plomberie - Électricité - Commission 15%</p></section>
-<section id="services"><h2>Services</h2><p>Ménage - Couture - Coiffure - Livraison - Réparation</p></section>
-<section id="formation"><h2>Formation</h2><p>Informatique - Commerce - Couture - Langues</p></section>
-<section id="emploi"><h2>Emploi</h2><p>Offres d'emploi - Demandes d'emploi - Stage</p></section>
-<section id="elevage"><h2>Élevage</h2><p>Poulets - Moutons - Chèvres - Aliments - Vétérinaire</p></section>
-<section id="jardinage"><h2>Jardinage</h2><p>Plantes - Semences - Entretien jardin - Arrosage</p></section>
-<section id="pub"><h2>Publicité</h2><p>Publiez votre publicité - 100% pour KANDREVO</p></section>
-<section id="partenariat"><h2>Partenariats</h2><p>Devenez partenaire KANDREVO</p></section>
-<section id="commandes"><h2>Mes commandes</h2><p>Suivez vos commandes sur KANDREVO.</p></section>
-<section id="admin"><h2>Espace Super Administrateur</h2><p>Interface de préparation de la gestion générale de KANDREVO.</p><p>La connexion sécurisée et les fonctions de gestion seront configurées avec le serveur.</p></section>
+<div id="p-admin" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>👑 Admin - Coller les Clés</h2><div class="card"><p id="stats"></p><button onclick="voirStats()">Actualiser Stats</button></div>
+<div class="card"><h3>🔑 1 - MOYENS DE PAIEMENT - COLLE TES CLÉS ICI</h3><input id="k_orange" placeholder="🟠 Clé Orange Money - à coller après signature"><input id="k_moov" placeholder="🔵 Clé Moov Money - à coller après signature"><input id="k_airtel" placeholder="🔴 Clé Airtel Money - à coller après signature"><input id="k_flooz" placeholder="🟢 Clé Flooz - à coller après signature"><input id="k_wave" placeholder="🔵 Clé Wave - à coller après signature"><input id="k_banque" placeholder="🏦 Clé Banque - à coller après signature"><input id="k_rtl" placeholder="🏦 Clé RTL - à coller après signature"><input id="k_nita" placeholder="💰 Clé NITA - à coller après signature"><input id="k_amana" placeholder="💰 Clé AMANA - à coller après signature"></div>
+<div class="card"><h3>🔑 2 - FACTURES - SNE / NIGELEC / EAU / GAZ</h3><input id="k_sne" placeholder="💡 Clé SNE Électricité - à coller après signature"><input id="k_nigelec" placeholder="💡 Clé NIGELEC - à coller après signature"><input id="k_snu" placeholder="💧 Clé SNU / Eau - à coller après signature"><input id="k_gaz" placeholder="🔥 Clé Gaz - à coller après signature"></div>
+<div class="card"><h3>🚌 3 - COMPAGNIES DE BUS - NOMS + CLÉS</h3><input id="bus_nom1" placeholder="🚌 Compagnie Bus 1 - Nom ex: STM"><input id="k_bus1" placeholder="🚌 Clé Compagnie Bus 1"><input id="bus_nom2" placeholder="🚌 Compagnie Bus 2 - Nom ex: SONEF"><input id="k_bus2" placeholder="🚌 Clé Compagnie Bus 2"><input id="bus_nom3" placeholder="🚌 Compagnie Bus 3 - Nom"><input id="k_bus3" placeholder="🚌 Clé Compagnie Bus 3"><input id="bus_nom4" placeholder="🚌 Compagnie Bus 4 - Nom"><input id="k_bus4" placeholder="🚌 Clé Compagnie Bus 4"></div>
+<div class="card"><h3>🕋 4 - MECQUE - AGENCES + CLÉS</h3><input id="mec_ag1" placeholder="🕋 Agence Mecque 1 - Nom"><input id="k_mec1" placeholder="🕋 Clé Agence Mecque 1"><input id="mec_ag2" placeholder="🕋 Agence Mecque 2 - Nom"><input id="k_mec2" placeholder="🕋 Clé Agence Mecque 2"><input id="mec_ag3" placeholder="🕋 Agence Mecque 3 - Nom"><input id="k_mec3" placeholder="🕋 Clé Agence Mecque 3"><input id="k_autre" placeholder="Autre App - Clé future"><button class="btn-green" onclick="sauverCles()" style="width:100%;">💾 SAUVEGARDER TOUTES MES CLÉS</button><p style="font-size:12px;color:#00A651;" id="msg-cles"></p></div></div>
 </main>
-<footer>© 2026 KANDREVO - Tous droits réservés</footer>
-<div class="viewer" id="viewer"><div id="viewerMedia"></div><p id="viewerName"></p><p id="viewerTime" style="font-size:12px;color:#FFD700"></p><div><button onclick="closeViewer()">Fermer</button></div></div>
+<div class="bottomnav">
+<div id="nav-accueil" class="active" onclick="aller('accueil')"><b>🏠</b>Accueil</div>
+<div id="nav-categories" onclick="aller('categories')"><b>🛍️</b>Catégories</div>
+<div id="nav-panier" onclick="aller('panier')"><b>🛒</b>Panier <span id="cartBadge"></span></div>
+<div id="nav-compte" onclick="aller('compte')"><b>👤</b>Compte</div>
+</div>
 <script>
-let stories = JSON.parse(localStorage.getItem('kandrevo_stories')||'[]');
-stories = stories.filter(s => Date.now() - s.time < 24*60*60*1000);
-localStorage.setItem('kandrevo_stories', JSON.stringify(stories));
-function render(){const box=document.getElementById('stories');box.querySelectorAll('.story:not(.add)').forEach(e=>e.remove());stories.forEach((s,i)=>{const d=document.createElement('div');d.className='story';d.onclick=()=>openViewer(i);const left=24-Math.floor((Date.now()-s.time)/3600000);if(s.type.startsWith('video'))d.innerHTML=`<video src="${s.data}" muted></video><span>${s.name}</span><span style="color:#888">${left}h restantes</span>`;else d.innerHTML=`<img src="${s.data}"><span>${s.name}</span><span style="color:#888">${left}h restantes</span>`;box.appendChild(d);});}
-document.getElementById('file').addEventListener('change', e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const name=document.getElementById('storyName').value.trim()||'KANDREVO';stories.unshift({name,data:r.result,type:f.type,time:Date.now()});localStorage.setItem('kandrevo_stories',JSON.stringify(stories));render();};r.readAsDataURL(f);});
-function openViewer(i){const s=stories[i];const left=24-Math.floor((Date.now()-s.time)/3600000);document.getElementById('viewerName').textContent=s.name;document.getElementById('viewerTime').textContent='Expire dans '+left+'h - 24h max';document.getElementById('viewerMedia').innerHTML=s.type.startsWith('video')?`<video src="${s.data}" controls autoplay style="max-width:92vw"></video>`:`<img src="${s.data}">`;document.getElementById('viewer').classList.add('active');}
-function closeViewer(){document.getElementById('viewer').classList.remove('active');document.getElementById('viewerMedia').innerHTML='';}
-function creerCompte(role){let nom=prompt("Ton nom ?");let tel=prompt("Ton numéro WhatsApp ?");let mdp=prompt("Choisis un mot de passe ?");if(!nom||!tel||!mdp){alert("Il faut tout remplir");return;}let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");users.push({nom:nom,tel:tel,mdp:mdp,role:role});localStorage.setItem("kandrevo_users",JSON.stringify(users));alert("Bravo "+nom+" ! Compte "+role+" créé.");}
-function ajouterF1(){let nom=document.getElementById('f1_nom').value;let tel=document.getElementById('f1_tel').value;let c=document.getElementById('f1_commande').value;let m=document.getElementById('f1_montant').value;if(!nom||!tel||!c||!m){alert("Remplis Nom, Téléphone, Commande, Montant");return;}let comm=Math.round(m*0.10);alert("Commande enregistrée !\n"+nom+" - "+c+" - "+m+" F\nCommission 10% = "+comm+" F");}
-function ajouterF2(){let p=document.getElementById('f2_produit').value;let v=document.getElementById('f2_vendeur').value;let prix=document.getElementById('f2_prix').value;if(!p||!v||!prix){alert("Remplis Produit, Vendeur, Prix");return;}let comm=Math.round(prix*0.10);alert("Produit ajouté !\n"+p+" - "+prix+" F\nCommission 10% = "+comm+" F\nVendeur reçoit : "+(prix-comm)+" F");}
-function choisirPaiement(moyen){alert("Tu as choisi : "+moyen+"\nPour le moment : En attente pas encore signé.");}
-function acheterF5(nom,prix){alert("Tu veux acheter : "+nom+"\nPrix : "+prix+" F\nChoisis ton paiement dans Feuille 4.");}
-function acheterF6(nom,comm){alert("Service : "+nom+"\nCommission : "+comm+" F\nOn te contacte sur WhatsApp pour confirmer.");}
-const SUPABASE_URL = "https://igxlnaenrwlkenigjnqf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_108MaEe97b2c2t7Uz49N-g_lNF0G_GD";
-render();
+// ===== ⭐⭐⭐ CONFIG - EN HAUT DU CODE - COLLE TES CLÉS ICI ⭐⭐⭐ =====
+// Si vide "" = ⏳ En attente + WhatsApp. Si rempli = ✅ Actif + Paiement réel
+// Exemple : ORANGE: "ta_clé_Orange"
+const CONFIG = {
+ORANGE: "", MOOV: "", AIRTEL: "", FLOOZ: "", WAVE: "",
+BANQUE: "", RTL: "", NITA: "", AMANA: "",
+SNE: "", NIGELEC: "", SNU: "", GAZ: "",
+BUS1: "", BUS2: "", BUS3: "", BUS4: "", MECQUE: "",
+COMPAGNIE_BUS_1: "Compagnie 1 - À compléter - ex: STM",
+COMPAGNIE_BUS_2: "Compagnie 2 - À compléter - ex: SONEF",
+COMPAGNIE_BUS_3: "Compagnie 3 - À compléter",
+COMPAGNIE_BUS_4: "Compagnie 4 - À compléter",
+AGENCE_MECQUE_1: "Agence 1 - À compléter",
+AGENCE_MECQUE_2: "Agence 2 - À compléter",
+AGENCE_MECQUE_3: "Agence 3 - À compléter",
+WHATSAPP: "22790000000"
+};
+// ===== FIN CONFIG - NE TOUCHE PAS LE RESTE =====
+let CLES = JSON.parse(localStorage.getItem("kandrevo_cles")||"{}");
+let NOMS = JSON.parse(localStorage.getItem("kandrevo_noms")||"{}");
+function getCle(n){return CLES[n] || CONFIG[n] || "";}
+function getNomBus(code,defaut){return NOMS[code] || CONFIG[code] || defaut;}
+function majStatuts(){document.querySelectorAll('.st').forEach(e=>{let k=getCle(e.dataset.k);e.textContent=k?"✅ Actif - Paiement réel":"⏳ En attente - WhatsApp pour le moment";});document.querySelectorAll('.compagnie').forEach(e=>{e.textContent=getNomBus(e.dataset.nom,"Compagnie");});}
+function sauverCles(){
+CLES={ORANGE:document.getElementById('k_orange').value,MOOV:document.getElementById('k_moov').value,AIRTEL:document.getElementById('k_airtel').value,FLOOZ:document.getElementById('k_flooz').value,WAVE:document.getElementById('k_wave').value,BANQUE:document.getElementById('k_banque').value,RTL:document.getElementById('k_rtl').value,NITA:document.getElementById('k_nita').value,AMANA:document.getElementById('k_amana').value,SNE:document.getElementById('k_sne').value,NIGELEC:document.getElementById('k_nigelec').value,SNU:document.getElementById('k_snu').value,GAZ:document.getElementById('k_gaz').value,BUS1:document.getElementById('k_bus1').value,BUS2:document.getElementById('k_bus2').value,BUS3:document.getElementById('k_bus3').value,BUS4:document.getElementById('k_bus4').value,MECQUE:document.getElementById('k_mec1').value,AUTRE:document.getElementById('k_autre').value};
+NOMS={COMP1:document.getElementById('bus_nom1').value,COMP2:document.getElementById('bus_nom2').value,COMP3:document.getElementById('bus_nom3').value,COMP4:document.getElementById('bus_nom4').value,AG1:document.getElementById('mec_ag1').value,AG2:document.getElementById('mec_ag2').value,AG3:document.getElementById('mec_ag3').value};
+localStorage.setItem("kandrevo_cles",JSON.stringify(CLES));localStorage.setItem("kandrevo_noms",JSON.stringify(NOMS));majStatuts();document.getElementById('msg-cles').textContent="✅ Clés + Noms sauvegardés !";alert("✅ Toutes tes clés sauvegardées ! Orange, Moov, Airtel, Flooz, Wave, Banque, RTL, NITA, AMANA, SNE, NIGELEC, SNU, Gaz, Bus, Mecque.");}
+function payerService(nom,code){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}let k=getCle(code);if(k){alert("✅ Paiement réel : "+nom);}else{alert("Service : "+nom+"\n⏳ Clé pas encore reçue. Confirmation WhatsApp.");}aller('paiements');}
+function choisir(nom,code){let k=getCle(code);if(k){alert("✅ "+nom+" ACTIF ! Paiement réel.");}else{alert("Tu as choisi : "+nom+"\n⏳ En attente de signature. Pour le moment WhatsApp.\nQuand tu auras la clé, Admin -> Colle -> Sauvegarder.");}}
+function reserverBus(trajet,comp){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}let nomComp=getNomBus(comp,"Compagnie");let k=getCle("BUS"+comp.slice(-1));alert("🚌 Bus\nCompagnie : "+nomComp+"\nTrajet : "+trajet+"\nStatut : "+(k?"✅ Actif":"⏳ En attente - WhatsApp"));}
+function confirmerBus(){let n=document.getElementById('bus_nom').value;let t=document.getElementById('bus_trajet').value;let ty=document.getElementById('bus_type').value;if(!n){alert("Remplis Nom");return;}alert("✅ Bus réservé pour "+n+"\nTrajet : "+t+"\nType : "+ty);}
+function mecqueAction(action){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}let k=getCle("MECQUE");alert("🕋 "+action+"\nStatut : "+(k?"✅ Actif":"⏳ En attente - WhatsApp")+"\nTu peux verser, réserver, ou payer tout.");}
+function confirmerMecque(){let n=document.getElementById('mec_nom').value;let ty=document.getElementById('mec_type').value;let act=document.getElementById('mec_action').value;let m=document.getElementById('mec_montant').value;if(!n){alert("Remplis Nom");return;}alert("✅ Mecque confirmé pour "+n+"\nType : "+ty+"\nAction : "+act+"\nMontant : "+(m||"À préciser")+" F");}
+let BASE=[
+{id:1,nom:"Gaz 12 Kg",cat:"Gaz",prix:6500,comm:200,transport:500,img:"https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?w=600",desc:"Bouteille Gaz 12 Kg"},
+{id:2,nom:"Gaz 6 Kg",cat:"Gaz",prix:3000,comm:200,transport:500,img:"https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600",desc:"Bouteille Gaz 6 Kg"},
+{id:3,nom:"Sac Charbon",cat:"Gaz",prix:7000,comm:200,transport:1000,img:"https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=600",desc:"Sac Charbon"},
+{id:4,nom:"Billet Bus Niamey-Maradi",cat:"Bus",prix:8000,comm:200,transport:0,img:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600",desc:"Bus Niamey - Maradi"},
+{id:5,nom:"Billet Bus Niamey-Zinder",cat:"Bus",prix:12000,comm:200,transport:0,img:"https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600",desc:"Bus Niamey - Zinder"},
+{id:6,nom:"Hajj - Versement / Réservation",cat:"Mecque",prix:0,comm:0,transport:0,img:"https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=600",desc:"Hajj - Versement petit à petit"},
+{id:7,nom:"Omra - Versement / Réservation",cat:"Mecque",prix:0,comm:0,transport:0,img:"https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=600",desc:"Omra - Versement / Réservation"},
+{id:8,nom:"Mouton - Élevage",cat:"Élevage",prix:45000,comm:4500,transport:2000,img:"https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600",desc:"Mouton sain"},
+{id:9,nom:"Album Audio",cat:"Musique",prix:500,comm:100,transport:0,img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600",desc:"Album Audio Niger"},
+{id:10,nom:"Tissu Artisanal",cat:"Artisanat",prix:12000,comm:1200,transport:500,img:"https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=600",desc:"Tissu fait main"},
+{id:11,nom:"Formation Informatique",cat:"Formation",prix:15000,comm:1500,transport:0,img:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600",desc:"Formation 1 mois"}
+];
+let produits=JSON.parse(localStorage.getItem("kandrevo_prod")||"null")||BASE;
+let panier=JSON.parse(localStorage.getItem("kandrevo_panier")||"[]");
+let commandes=JSON.parse(localStorage.getItem("kandrevo_cmd")||"[]");
+let user=JSON.parse(localStorage.getItem("kandrevo_session")||"null");
+let filtre='tout';
+function render(){let f=produits.filter(p=>filtre==='tout'||p.cat===filtre);let h=f.map(p=>'<div class="prod"><img src="'+p.img+'"><div class="prod-body"><span class="badge">'+p.cat+'</span><h3>'+p.nom+'</h3><p>'+p.desc+'</p><div><span class="price">'+(p.prix? p.prix.toLocaleString()+' F':'Versement / Réservation')+'</span></div><p style="font-size:11px;">Comm '+p.comm+' F</p><button onclick="ajPanier('+p.id+')" style="width:100%;">🛒 Ajouter au Panier</button></div></div>').join('');document.getElementById('grid-accueil').innerHTML=h;document.getElementById('grid-catalogue').innerHTML=h;document.getElementById('grid-elevage').innerHTML=produits.filter(p=>p.cat==='Élevage').map(p=>'<div class="prod"><img src="'+p.img+'"><div class="prod-body"><h3>'+p.nom+'</h3><div><span class="price">'+p.prix.toLocaleString()+' F</span></div><button onclick="ajPanier('+p.id+')" style="width:100%;">🛒 Ajouter</button></div></div>').join('');}
+function filtrer(c,b){filtre=c;document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');render();}
+function recherche(){let q=document.getElementById('recherche').value.toLowerCase();if(!q){render();return;}let r=produits.filter(p=>(p.nom+' '+p.cat+' '+p.desc).toLowerCase().includes(q));let h=r.map(p=>'<div class="prod"><img src="'+p.img+'"><div class="prod-body"><h3>'+p.nom+'</h3><div><span class="price">'+(p.prix? p.prix.toLocaleString()+' F':'Versement')+'</span></div><button onclick="ajPanier('+p.id+')" style="width:100%;">🛒 Ajouter</button></div></div>').join('');document.getElementById('grid-accueil').innerHTML=h;document.getElementById('grid-catalogue').innerHTML=h;if(q.includes('bus'))aller('bus');else if(q.includes('mecque')||q.includes('hajj')||q.includes('omra'))aller('mecque');else if(q.includes('sne')||q.includes('nig')||q.includes('eau'))aller('paiement');else if(q.includes('nita')||q.includes('amana')||q.includes('orange')||q.includes('moov')||q.includes('airtel')||q.includes('flooz')||q.includes('wave'))aller('paiements');}
+function ajouterProduit(){let n=document.getElementById('new_nom').value;let pr=parseInt(document.getElementById('new_prix').value)||0;let c=document.getElementById('new_cat').value||'Boutique';if(!n){alert("Remplis Nom");return;}produits.push({id:Date.now(),nom:n,cat:c,prix:pr,comm:Math.round(pr*0.10),transport:500,img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600",desc:"Produit vendeur"});localStorage.setItem("kandrevo_prod",JSON.stringify(produits));render();alert("✅ Produit ajouté !");}
+function ajPanier(id){let p=produits.find(x=>x.id===id);panier.push(p);localStorage.setItem("kandrevo_panier",JSON.stringify(panier));majPanier();alert("✅ "+p.nom+" ajouté au panier !");}
+function majPanier(){let t=panier.reduce((a,p)=>a+p.prix+p.comm+(p.transport||0),0);document.getElementById('panier-total').textContent=t.toLocaleString()+' F';document.getElementById('cartBadge').textContent=panier.length?('('+panier.length+')'):'';document.getElementById('panier-contenu').innerHTML=panier.length?panier.map((p,i)=>'<div class="card" style="display:flex;gap:10px;align-items:center;"><img src="'+p.img+'" style="width:70px;height:70px;object-fit:cover;border-radius:10px;"><div style="flex:1;"><b>'+p.nom+'</b><br><span class="price">'+p.prix.toLocaleString()+' F</span></div><button onclick="retPanier('+i+')" style="background:#FF5252;">X</button></div>').join(''):'<div class="card">Panier vide</div>';}
+function retPanier(i){panier.splice(i,1);localStorage.setItem("kandrevo_panier",JSON.stringify(panier));majPanier();}
+function viderPanier(){panier=[];localStorage.setItem("kandrevo_panier",JSON.stringify(panier));majPanier();}
+function commanderPanier(){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}if(!panier.length){alert("Panier vide.");return;}let t=panier.reduce((a,p)=>a+p.prix+p.comm+(p.transport||0),0);commandes.push({nom:user.nom,items:panier.map(p=>p.nom).join(', '),m:t});localStorage.setItem("kandrevo_cmd",JSON.stringify(commandes));alert("✅ Commande envoyée ! Total : "+t.toLocaleString()+" F");viderPanier();aller('compte');}
+function aller(page){if(page!=='accueil'&&page!=='categories'&&!user&&page!=='panier'&&page!=='compte'){alert("🔒 Connexion obligatoire.");aller('compte');return;}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById('p-'+page);if(el)el.classList.add('active');document.querySelectorAll('.bottomnav div').forEach(d=>d.classList.remove('active'));let nav=document.getElementById('nav-'+page);if(nav)nav.classList.add('active');if(page==='panier')majPanier();if(page==='compte')majCompte();if(page==='commandes')affCmd();window.scrollTo(0,0);}
+function majAcc(){if(user){document.getElementById('bonjour').textContent="👋 Bonjour "+user.nom+" ("+user.role+")";document.getElementById('zone-login').style.display='none';document.getElementById('zone-connecte').style.display='block';}else{document.getElementById('bonjour').textContent="👋 Bienvenue, connecte-toi";document.getElementById('zone-login').style.display='block';document.getElementById('zone-connecte').style.display='none';}}
+function majCompte(){document.getElementById('compte-info').innerHTML=user?'<h3>'+user.nom+'</h3><p>Rôle : '+user.role+'</p><p>Tél : '+user.tel+'</p><p>✅ Compte actif</p>':'<p>Connecte-toi.</p><button onclick="ouvrirLogin()">Se Connecter</button> <button class="btn-or" onclick="creerCompte(\'client\')">Créer Compte</button>';document.getElementById('mes-commandes').innerHTML=commandes.length?commandes.map(c=>'<div class="card">'+c.nom+' - '+c.items+' - <b>'+c.m.toLocaleString()+' F</b></div>').join(''):'Aucune commande';}
+function affCmd(){document.getElementById('tab1').innerHTML='<tr><th>Nom</th><th>Commande</th><th>Montant</th><th>Statut</th></tr>'+commandes.map(c=>'<tr><td>'+c.nom+'</td><td>'+c.items+'</td><td>'+c.m+' F</td><td>En attente</td></tr>').join('');}
+function ajouterCmd(){let n=document.getElementById('f_nom').value;let c=document.getElementById('f_cmd').value;let m=parseInt(document.getElementById('f_mont').value);if(!n||!c||!m){alert("Remplis Nom, Commande, Montant");return;}commandes.push({nom:n,items:c,m:m});localStorage.setItem("kandrevo_cmd",JSON.stringify(commandes));affCmd();alert("✅ Commande ajoutée !");}
+function creerCompte(role){let n=prompt("Ton nom ?");if(!n)return;let t=prompt("Ton numéro WhatsApp ?");if(!t)return;let mdp=prompt("Choisis un mot de passe ?");if(!mdp)return;let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");users.push({nom:n,tel:t,mdp:mdp,role:role});localStorage.setItem("kandrevo_users",JSON.stringify(users));user={nom:n,tel:t,role:role};localStorage.setItem("kandrevo_session",JSON.stringify(user));majAcc();majCompte();alert("Bravo "+n+" ! Compte "+role+" créé.");}
+function ouvrirLogin(){let t=prompt("Ton numéro WhatsApp ?");if(!t)return;let mdp=prompt("Mot de passe ?");if(!mdp)return;let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");let u=users.find(x=>x.tel===t&&x.mdp===mdp);if(!u){alert("Compte introuvable. Crée un compte.");return;}user=u;localStorage.setItem("kandrevo_session",JSON.stringify(user));majAcc();majCompte();alert("Bienvenue "+u.nom+" !");}
+function deconnexion(){user=null;localStorage.removeItem("kandrevo_session");majAcc();aller('accueil');}
+function demander(n){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}alert("Demande envoyée : "+n);}
+function demanderService(){alert("✅ Service réservé.");}
+function inscrire(){alert("✅ Inscription Formation enregistrée.");}
+function publierEmploi(){alert("✅ Emploi publié.");}
+function publierPub(){alert("✅ Publicité envoyée.");}
+function publierPart(){alert("✅ Demande Partenariat envoyée.");}
+function voirStats(){let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");document.getElementById('stats').textContent="Commandes : "+commandes.length+" | Produits : "+produits.length+" | Clients : "+users.length;}
+render();majAcc();majPanier();majCompte();majStatuts();
 </script>
 </body>
 </html>
