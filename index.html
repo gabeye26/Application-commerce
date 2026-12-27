@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KANDREVO - Commerce</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#EAF6FF;color:#202b3c}
+header{background:#3BA7E8;color:white;padding:22px}
+header h1{margin:0;color:#FFD700}
+main{padding:20px;max-width:900px;margin:auto}
+h2{color:#1E8BD6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd;border-top:4px solid #FFD700}
+.card strong{display:block;font-size:25px;color:#1E8BD6;margin-top:10px}
+button{background:#3BA7E8;color:white;border:0;padding:13px 20px;border-radius:8px;margin-top:15px;cursor:pointer}
+nav{background:white;padding:15px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:3px solid #FFD700}
+nav a{color:#1E8BD6;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:25px;color:#777}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
+.story{flex:0 0 auto;text-align:center;width:72px;cursor:pointer}
+.story img,.story video{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;background:#ddd}
+.story span{font-size:11px;display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column}
+.viewer.active{display:flex}
+.viewer img,.viewer video{max-width:92vw;max-height:75vh;border-radius:12px}
+.viewer p{color:white}
+table{font-size:13px}
+input{box-sizing:border-box}
+</style>
+</head>
+<body>
+<header><h1>KANDREVO</h1><p>Votre plateforme de commerce et de vente</p></header>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#boutique">Boutique</a>
+<a href="#facture">Paiement Facture</a>
+<a href="#depannage">Dépannage</a>
+<a href="#services">Services</a>
+<a href="#formation">Formation</a>
+<a href="#emploi">Emploi</a>
+<a href="#elevage">Élevage</a>
+<a href="#jardinage">Jardinage</a>
+<a href="#pub">Publicité</a>
+<a href="#partenariat">Partenariats</a>
+<a href="#compte">Créer Compte</a>
+<a href="#commandes">Commandes</a>
+<a href="#admin">Administration</a>
+</nav>
+<main id="accueil">
+<h2>Stories - 24h</h2>
+<div class="stories" id="stories">
+<div class="story add" onclick="document.getElementById('file').click()">
+<div style="width:64px;height:64px;border-radius:50%;border:3px dashed #1E8BD6;background:white;font-size:30px;color:#1E8BD6;display:flex;align-items:center;justify-content:center;margin:auto">+</div>
+<span>Ma Story</span></div></div>
+<input type="file" id="file" accept="image/*,video/*" hidden>
+<input type="text" id="storyName" placeholder="Ton nom / nom boutique" style="padding:12px;width:100%;border-radius:8px;border:1px solid #ccc;margin-top:5px">
+<p style="font-size:12px;color:#777">Les stories disparaissent après 24h.</p>
+<h2>Bienvenue sur KANDREVO</h2>
+<p>Une plateforme pour acheter, vendre et gérer vos activités commerciales.</p>
+<section class="cards">
+<div class="card">Produits<strong>0</strong></div>
+<div class="card">Clients<strong>0</strong></div>
+<div class="card">Commandes<strong>0</strong></div>
+<div class="card">Vendeurs<strong>0</strong></div>
+</section>
+
+<section id="compte"><h2>Créer un Compte</h2>
+<button onclick="creerCompte('client')" style="background:#1e88e5;color:white;">Créer Compte Client</button>
+<button onclick="creerCompte('vendeur')" style="background:#ffcc00;color:black;">Créer Compte Vendeur</button></section>
+
+<section id="feuille1"><h2>Feuille 1 - Commandes</h2>
+<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Nom</th><th>Téléphone</th><th>Quartier</th><th>Commande</th><th>Montant</th><th>Statut</th><th>Vendeur</th><th>Commission</th></tr>
+<tr><td colspan="8" style="text-align:center;padding:15px;">Aucune commande pour le moment</td></tr></table><br>
+<input id="f1_nom" placeholder="Nom" style="padding:10px;width:48%;margin:2px;">
+<input id="f1_tel" placeholder="Téléphone" style="padding:10px;width:48%;margin:2px;">
+<input id="f1_quartier" placeholder="Quartier" style="padding:10px;width:48%;margin:2px;">
+<input id="f1_commande" placeholder="Commande" style="padding:10px;width:48%;margin:2px;">
+<input id="f1_montant" placeholder="Montant FCFA" type="number" style="padding:10px;width:48%;margin:2px;">
+<input id="f1_vendeur" placeholder="Vendeur" style="padding:10px;width:48%;margin:2px;"><br>
+<button onclick="ajouterF1()">Ajouter Commande</button></section>
+
+<section id="feuille2"><h2>Feuille 2 - Produits</h2>
+<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Produit</th><th>Vendeur</th><th>Prix</th><th>Commission 10%</th></tr>
+<tr><td colspan="4" style="text-align:center;padding:15px;">Aucun produit pour le moment</td></tr></table><br>
+<input id="f2_produit" placeholder="Produit" style="padding:10px;width:48%;margin:2px;">
+<input id="f2_vendeur" placeholder="Vendeur" style="padding:10px;width:48%;margin:2px;">
+<input id="f2_prix" placeholder="Prix FCFA" type="number" style="padding:10px;width:48%;margin:2px;"><br>
+<button onclick="ajouterF2()">Ajouter Produit</button></section>
+
+<section id="feuille3"><h2>Feuille 3 - Toutes les Rubriques</h2>
+<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Rubrique</th><th>Statut</th><th>Voir</th></tr>
+<tr><td>Boutique</td><td>✅ Actif</td><td><a href="#boutique">Ouvrir</a></td></tr>
+<tr><td>Panier</td><td>✅ Actif</td><td><a href="#commandes">Ouvrir</a></td></tr>
+<tr><td>Commandes</td><td>✅ Actif</td><td><a href="#commandes">Ouvrir</a></td></tr>
+<tr><td>Dépannage</td><td>✅ Actif</td><td><a href="#depannage">Ouvrir</a></td></tr>
+<tr><td>Plombier</td><td>✅ Actif</td><td><a href="#depannage">Ouvrir</a></td></tr>
+<tr><td>Service</td><td>✅ Actif</td><td><a href="#services">Ouvrir</a></td></tr>
+<tr><td>Formation</td><td>✅ Actif</td><td><a href="#formation">Ouvrir</a></td></tr>
+<tr><td>Emploi</td><td>✅ Actif</td><td><a href="#emploi">Ouvrir</a></td></tr>
+<tr><td>Élevage</td><td>✅ Actif</td><td><a href="#elevage">Ouvrir</a></td></tr>
+<tr><td>Jardinage</td><td>✅ Actif</td><td><a href="#jardinage">Ouvrir</a></td></tr>
+<tr><td>Publicité</td><td>✅ Actif</td><td><a href="#pub">Ouvrir</a></td></tr>
+<tr><td>Partenariat</td><td>✅ Actif</td><td><a href="#partenariat">Ouvrir</a></td></tr>
+</table></section>
+
+<section id="feuille4"><h2>Feuille 4 - Moyens de Paiement</h2>
+<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Moyen de paiement</th><th>Statut</th><th>Choisir</th></tr>
+<tr><td>🟠 Orange Money</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Orange Money')">Choisir</button></td></tr>
+<tr><td>🔵 Moov Money</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Moov Money')">Choisir</button></td></tr>
+<tr><td>🔴 Airtel Money</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Airtel Money')">Choisir</button></td></tr>
+<tr><td>🟢 Flooz</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Flooz')">Choisir</button></td></tr>
+<tr><td>🔵 Wave</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Wave')">Choisir</button></td></tr>
+<tr><td>🏦 Banque</td><td>⏳ En attente pas encore signé</td><td><button onclick="choisirPaiement('Banque')">Choisir</button></td></tr>
+</table></section>
+
+<section id="feuille5"><h2>Feuille 5 - Musique, Films & Artisanat</h2>
+<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Type</th><th>Gratuit</th><th>Prix achat</th><th>Part artiste</th><th>Commission</th><th>Acheter</th></tr>
+<tr><td>Album Audio</td><td>Écoute 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Album Audio',500)">Acheter</button></td></tr>
+<tr><td>Album Vidéo</td><td>Regard 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Album Vidéo',500)">Acheter</button></td></tr>
+<tr><td>Single Audio</td><td>Écoute 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Single Audio',500)">Acheter</button></td></tr>
+<tr><td>Single Vidéo</td><td>Regard 0 F</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="acheterF5('Single Vidéo',500)">Acheter</button></td></tr>
+<tr><td>Documentaire Le</td><td>Regard 0 F</td><td>1200 F</td><td>1000 F</td><td>200 F</td><td><button onclick="acheterF5('Documentaire Le',1200)">Acheter</button></td></tr>
+<tr><td>Documentaire Fr</td><td>Regard 0 F</td><td>1700 F</td><td>1500 F</td><td>200 F</td><td><button onclick="acheterF5('Documentaire Fr',1700)">Acheter</button></td></tr>
+<tr><td>Film Langue</td><td>Regard 0 F</td><td>1700 F</td><td>1500 F</td><td>200 F</td><td><button onclick="acheterF5('Film Langue',1700)">Acheter</button></td></tr>
+<tr><td>Film Français</td><td>Regard 0 F</td><td>2700 F</td><td>2500 F</td><td>200 F</td><td><button onclick="acheterF5('Film Français',2700)">Acheter</button></td></tr>
+<tr><td>Artisanat</td><td>Visite 0 F</td><td>Prix variable</td><td>Artiste 90%</td><td>10%</td><td><button onclick="acheterF5('Artisanat',0)">Voir</button></td></tr>
+</table></section>
+
+<section id="facture"><h2>Feuille 6 - Paiement Facture & Services</h2>
+<table border="1" style="width:100%;border-collapse:collapse;background:white;"><tr style="background:#3BA7E8;color:white;"><th>Service</th><th>Consultation</th><th>Montant Facture</th><th>Commission</th><th>Transport</th><th>Disponibilité</th><th>Acheter</th></tr>
+<tr><td>Eau</td><td>Gratuit</td><td>Montant de votre facture</td><td>50 F</td><td>0 F</td><td>24h/24</td><td><button onclick="acheterF6('Eau',50)">Payer</button></td></tr>
+<tr><td>Électricité</td><td>Gratuit</td><td>Montant de votre facture</td><td>50 F</td><td>0 F</td><td>24h/24</td><td><button onclick="acheterF6('Électricité',50)">Payer</button></td></tr>
+<tr><td>Gaz 6 Kg</td><td>Gratuit</td><td>3000 F</td><td>200 F</td><td>500 F</td><td>7h à 20h</td><td><button onclick="acheterF6('Gaz 6 Kg',200)">Réserver</button></td></tr>
+<tr><td>Gaz 12 Kg</td><td>Gratuit</td><td>6500 F</td><td>200 F</td><td>500 F</td><td>7h à 20h</td><td><button onclick="acheterF6('Gaz 12 Kg',200)">Réserver</button></td></tr>
+<tr><td>Sac Charbon</td><td>Gratuit</td><td>7000 F</td><td>200 F</td><td>1000 F</td><td>7h à 20h</td><td><button onclick="acheterF6('Sac Charbon',200)">Réserver</button></td></tr>
+<tr><td>Livraison Médicaments</td><td>Gratuit</td><td>Selon ordonnance</td><td>200 F</td><td>1000 F</td><td>24h/24</td><td><button onclick="acheterF6('Livraison Médicaments',200)">Commander</button></td></tr>
+<tr><td>Frais de Scolarité</td><td>Gratuit</td><td>Montant de l'école</td><td>1000 F</td><td>0 F</td><td>24h/24</td><td><button onclick="acheterF6('Frais de Scolarité',1000)">Payer</button></td></tr>
+<tr><td>Livraison Courses</td><td>Gratuit</td><td>Selon liste</td><td>200 F</td><td>1000 F</td><td>7h à 22h</td><td><button onclick="acheterF6('Livraison Courses',200)">Commander</button></td></tr>
+</table></section>
+
+<section id="boutique"><h2>Notre boutique</h2><p>Découvrez prochainement les produits disponibles.</p></section>
+<section id="depannage"><h2>Dépannage</h2><p>Mécanicien - Climatisation - Plomberie - Électricité - Commission 15%</p></section>
+<section id="services"><h2>Services</h2><p>Ménage - Couture - Coiffure - Livraison - Réparation</p></section>
+<section id="formation"><h2>Formation</h2><p>Informatique - Commerce - Couture - Langues</p></section>
+<section id="emploi"><h2>Emploi</h2><p>Offres d'emploi - Demandes d'emploi - Stage</p></section>
+<section id="elevage"><h2>Élevage</h2><p>Poulets - Moutons - Chèvres - Aliments - Vétérinaire</p></section>
+<section id="jardinage"><h2>Jardinage</h2><p>Plantes - Semences - Entretien jardin - Arrosage</p></section>
+<section id="pub"><h2>Publicité</h2><p>Publiez votre publicité - 100% pour KANDREVO</p></section>
+<section id="partenariat"><h2>Partenariats</h2><p>Devenez partenaire KANDREVO</p></section>
+<section id="commandes"><h2>Mes commandes</h2><p>Suivez vos commandes sur KANDREVO.</p></section>
+<section id="admin"><h2>Espace Super Administrateur</h2><p>Interface de préparation de la gestion générale de KANDREVO.</p><p>La connexion sécurisée et les fonctions de gestion seront configurées avec le serveur.</p></section>
+</main>
+<footer>© 2026 KANDREVO - Tous droits réservés</footer>
+<div class="viewer" id="viewer"><div id="viewerMedia"></div><p id="viewerName"></p><p id="viewerTime" style="font-size:12px;color:#FFD700"></p><div><button onclick="closeViewer()">Fermer</button></div></div>
+<script>
+let stories = JSON.parse(localStorage.getItem('kandrevo_stories')||'[]');
+stories = stories.filter(s => Date.now() - s.time < 24*60*60*1000);
+localStorage.setItem('kandrevo_stories', JSON.stringify(stories));
+function render(){const box=document.getElementById('stories');box.querySelectorAll('.story:not(.add)').forEach(e=>e.remove());stories.forEach((s,i)=>{const d=document.createElement('div');d.className='story';d.onclick=()=>openViewer(i);const left=24-Math.floor((Date.now()-s.time)/3600000);if(s.type.startsWith('video'))d.innerHTML=`<video src="${s.data}" muted></video><span>${s.name}</span><span style="color:#888">${left}h restantes</span>`;else d.innerHTML=`<img src="${s.data}"><span>${s.name}</span><span style="color:#888">${left}h restantes</span>`;box.appendChild(d);});}
+document.getElementById('file').addEventListener('change', e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const name=document.getElementById('storyName').value.trim()||'KANDREVO';stories.unshift({name,data:r.result,type:f.type,time:Date.now()});localStorage.setItem('kandrevo_stories',JSON.stringify(stories));render();};r.readAsDataURL(f);});
+function openViewer(i){const s=stories[i];const left=24-Math.floor((Date.now()-s.time)/3600000);document.getElementById('viewerName').textContent=s.name;document.getElementById('viewerTime').textContent='Expire dans '+left+'h - 24h max';document.getElementById('viewerMedia').innerHTML=s.type.startsWith('video')?`<video src="${s.data}" controls autoplay style="max-width:92vw"></video>`:`<img src="${s.data}">`;document.getElementById('viewer').classList.add('active');}
+function closeViewer(){document.getElementById('viewer').classList.remove('active');document.getElementById('viewerMedia').innerHTML='';}
+function creerCompte(role){let nom=prompt("Ton nom ?");let tel=prompt("Ton numéro WhatsApp ?");let mdp=prompt("Choisis un mot de passe ?");if(!nom||!tel||!mdp){alert("Il faut tout remplir");return;}let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");users.push({nom:nom,tel:tel,mdp:mdp,role:role});localStorage.setItem("kandrevo_users",JSON.stringify(users));alert("Bravo "+nom+" ! Compte "+role+" créé.");}
+function ajouterF1(){let nom=document.getElementById('f1_nom').value;let tel=document.getElementById('f1_tel').value;let c=document.getElementById('f1_commande').value;let m=document.getElementById('f1_montant').value;if(!nom||!tel||!c||!m){alert("Remplis Nom, Téléphone, Commande, Montant");return;}let comm=Math.round(m*0.10);alert("Commande enregistrée !\n"+nom+" - "+c+" - "+m+" F\nCommission 10% = "+comm+" F");}
+function ajouterF2(){let p=document.getElementById('f2_produit').value;let v=document.getElementById('f2_vendeur').value;let prix=document.getElementById('f2_prix').value;if(!p||!v||!prix){alert("Remplis Produit, Vendeur, Prix");return;}let comm=Math.round(prix*0.10);alert("Produit ajouté !\n"+p+" - "+prix+" F\nCommission 10% = "+comm+" F\nVendeur reçoit : "+(prix-comm)+" F");}
+function choisirPaiement(moyen){alert("Tu as choisi : "+moyen+"\nPour le moment : En attente pas encore signé.");}
+function acheterF5(nom,prix){alert("Tu veux acheter : "+nom+"\nPrix : "+prix+" F\nChoisis ton paiement dans Feuille 4.");}
+function acheterF6(nom,comm){alert("Service : "+nom+"\nCommission : "+comm+" F\nOn te contacte sur WhatsApp pour confirmer.");}
+const SUPABASE_URL = "https://igxlnaenrwlkenigjnqf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_108MaEe97b2c2t7Uz49N-g_lNF0G_GD";
+render();
+</script>
+</body>
+</html>
