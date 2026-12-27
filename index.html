@@ -3,253 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KANDREVO - Marketplace Internationale</title>
+<title>KANDREVO</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f0f8ff;color:#222}
-header{background:linear-gradient(90deg,#87CEEB,#FFD700);padding:15px;text-align:center;position:sticky;top:0;z-index:99}
-header h1{font-size:28px;letter-spacing:2px}
-header p{font-size:13px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f0f8ff}
+header{background:linear-gradient(90deg,#87CEEB,#FFD700);padding:15px;text-align:center}
 .search{padding:12px;text-align:center;background:#fff}
-.search input{width:85%;max-width:500px;padding:12px;border-radius:25px;border:2px solid #87CEEB;outline:none}
+.search input{width:90%;padding:12px;border-radius:25px;border:2px solid #87CEEB}
 nav{display:flex;overflow-x:auto;background:#fff;padding:10px;gap:8px}
-nav button{white-space:nowrap;padding:10px 15px;border:none;border-radius:20px;background:#e8f6ff;cursor:pointer;font-weight:bold}
-nav button.active,nav button:hover{background:#FFD700}
-.stories{display:flex;gap:10px;overflow-x:auto;padding:12px}
-.story{min-width:70px;text-align:center}
-.story div{width:60px;height:60px;border-radius:50%;background:linear-gradient(#87CEEB,#FFD700);display:flex;align-items:center;justify-content:center;font-size:28px;margin:auto}
-.section{padding:12px}
+nav button{white-space:nowrap;padding:10px 15px;border:none;border-radius:20px;background:#e8f6ff;font-weight:bold;cursor:pointer}
+nav button.active{background:#FFD700}
+.page{padding:12px;display:none}
+.page.active{display:block}
 .card{background:#fff;border-radius:15px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.card img{width:100%;height:160px;object-fit:cover;border-radius:10px;background:#eee}
-.price{color:#b8860b;font-weight:bold;font-size:18px;margin:5px 0}
 .btn{width:100%;padding:12px;border:none;border-radius:10px;background:#87CEEB;font-weight:bold;cursor:pointer;margin-top:5px}
 .btn-gold{background:#FFD700}
 .btn-green{background:#28a745;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
-h2{margin:15px 0 8px;font-size:18px}
-.badge{display:inline-block;background:#FFD700;padding:3px 8px;border-radius:10px;font-size:11px}
-footer{text-align:center;padding:20px;color:#888;font-size:12px}
-.hidden{display:none}
-.steps{font-size:13px;line-height:1.8}
 .wallet{background:linear-gradient(135deg,#87CEEB,#FFD700);padding:20px;border-radius:15px;text-align:center}
-.wallet h3{font-size:32px}
 </style>
 </head>
 <body>
+<header><h1>KANDREVO</h1><p>Marketplace Internationale - Bleu Ciel et Or - Niger - FCFA</p></header>
+<div class="search"><input id="searchInput" placeholder="Rechercher : mouton, gaz, moto..."></div>
 
-<header>
-<h1>KANDREVO 👑</h1>
-<p>Marketplace Internationale • Bleu Ciel & Or • Niger • FCFA</p>
-</header>
-
-<div class="search">
-<input id="searchInput" placeholder="🔎 Rechercher : mouton, gaz, moto, formation..." oninput="rechercher()">
-<div id="suggest" style="font-size:12px;color:#555"></div>
-</div>
-
-<nav>
-<button class="active" onclick="show('accueil',this)">🏠 Accueil</button>
-<button onclick="show('elevage',this)">🐑 Élevage</button>
-<button onclick="show('jardinage',this)">🌳 Jardinage</button>
-<button onclick="show('agriculture',this)">🌾 Agriculture</button>
-<button onclick="show('auto',this)">🚗 Auto / Moto</button>
-<button onclick="show('energie',this)">⚡ Énergie</button>
-<button onclick="show('services',this)">🛠️ Services</button>
-<button onclick="show('bus',this)">🚌 Bus</button>
-<button onclick="show('formation',this)">🎓 Formation</button>
-<button onclick="show('emploi',this)">💼 Emploi</button>
-<button onclick="show('boutique',this)">🏪 Ma Boutique</button>
-<button onclick="show('commandes',this)">📦 Commandes</button>
-<button onclick="show('pay',this)">💰 KANDREVO PAY</button>
-<button onclick="show('sponsor',this)">⭐ Sponsoring</button>
-<button onclick="show('admin',this)">🔐 SUPER ADMIN</button>
+<nav id="menu">
+<button data-page="accueil" class="active">Accueil</button>
+<button data-page="elevage">Elevage</button>
+<button data-page="jardinage">Jardinage</button>
+<button data-page="agriculture">Agriculture</button>
+<button data-page="auto">Auto Moto</button>
+<button data-page="energie">Energie</button>
+<button data-page="services">Services</button>
+<button data-page="bus">Bus</button>
+<button data-page="formation">Formation</button>
+<button data-page="emploi">Emploi</button>
+<button data-page="boutique">Boutique</button>
+<button data-page="commandes">Commandes</button>
+<button data-page="pay">KANDREVO PAY</button>
+<button data-page="sponsor">Sponsoring</button>
+<button data-page="admin">SUPER ADMIN</button>
 </nav>
 
-<!-- ACCUEIL -->
-<div id="accueil" class="section">
-<h2>📸 Stories Vendeurs & Partenaires</h2>
-<div class="stories">
-<div class="story"><div>🐑</div>Éleveur</div>
-<div class="story"><div>🌳</div>Jardinage</div>
-<div class="story"><div>🚌</div>Rimbo</div>
-<div class="story"><div>⭐</div>Sponsor Or</div>
-<div class="story"><div>🎓</div>Formation</div>
+<div id="accueil" class="page active">
+<h2>Offres Speciales</h2><div id="produits"></div>
+<h2>Boutiques Recommandees</h2>
+<div class="card"><b>Boutique Aicha - Niamey - Elevage - 4.9</b><br><button class="btn" data-goto="boutique">Voir Boutique</button></div>
+<div class="card"><b>Boutique Harouna - Zinder - Jardinage - 4.8</b><br><button class="btn" data-goto="boutique">Voir Boutique</button></div>
 </div>
 
-<h2>🔥 Offres Spéciales & Produits Proches de Toi</h2>
-<div class="grid" id="produits"></div>
+<div id="elevage" class="page"><h2>Elevage - 3 Espaces</h2>
+<div class="card"><b>1. Acheter animaux</b> - Moutons, Vaches, Chevres, Volailles<br><button class="btn" data-goto="accueil">Voir Animaux</button></div>
+<div class="card"><b>2. Ma Boutique Elevage</b><br><button class="btn btn-gold" data-goto="boutique">Creer Ma Boutique</button></div>
+<div class="card"><b>3. Services et Materiel</b> - Alimentation, Veterinaires, Equipements, Transport<br><button class="btn" onclick="alert('Veterinaire Niamey')">Trouver Veterinaire</button></div></div>
 
-<h2>🏪 Boutiques Recommandées</h2>
-<div class="card"><b>Boutique Aïcha</b> - Niamey • Élevage • ⭐ 4.9 <br><button class="btn" onclick="show('boutique')">Voir Boutique</button></div>
-<div class="card"><b>Boutique Harouna</b> - Zinder • Jardinage • ⭐ 4.8 <br><button class="btn" onclick="show('boutique')">Voir Boutique</button></div>
-</div>
-
-<!-- ELEVAGE -->
-<div id="elevage" class="section hidden">
-<h2>🐑 Élevage - 3 Espaces</h2>
-<div class="card"><b>1. Acheter des animaux</b><br>Moutons, Vaches, Chèvres, Volailles<br><button class="btn" onclick="filtrer('mouton')">Voir Moutons</button></div>
-<div class="card"><b>2. Ma Boutique d'Élevage</b><br>Chaque éleveur a sa propre boutique<br><button class="btn btn-gold" onclick="show('boutique')">Créer Ma Boutique d'Élevage</button></div>
-<div class="card"><b>3. Services & Matériel</b><br>Alimentation, Vétérinaires, Équipements, Transport<br><button class="btn" onclick="alert('Vétérinaire le plus proche : Niamey - 90 00 00 00')">Trouver Vétérinaire</button></div>
-<div class="grid" id="elevageList"></div>
-</div>
-
-<!-- JARDINAGE -->
-<div id="jardinage" class="section hidden">
-<h2>🌳 Jardinage - 8 Rubriques</h2>
-<p>Pépinières • Plantes • Entretien • Irrigation • Plantation • Reboisement • Outils • Décoration</p>
-<div class="card">🌱 Plante Ornementale - 5 000 F <button class="btn" onclick="ajouterPanier('Plante')">Ajouter au Panier</button></div>
-<div class="card">🌳 Sponsor Espaces Verts - Soutiens la plantation <button class="btn btn-gold" onclick="show('sponsor')">Devenir Sponsor</button></div>
-</div>
-
-<!-- AGRICULTURE -->
-<div id="agriculture" class="section hidden">
-<h2>🌾 Agriculture & Alimentation</h2>
-<p>Céréales • Fruits • Légumes • Volaille</p>
-<div class="card">🍚 Riz - 25 000 F / sac <button class="btn" onclick="ajouterPanier('Riz')">Ajouter</button></div>
-<div class="card">🥭 Mangues - 2 000 F <button class="btn" onclick="ajouterPanier('Mangues')">Ajouter</button></div>
-</div>
-
-<!-- AUTO -->
-<div id="auto" class="section hidden">
-<h2>🚗 Automobiles & Motos</h2>
-<p>Voitures • Motos • Pièces détachées</p>
-<div class="card">🏍️ Moto - 450 000 F <button class="btn" onclick="ajouterPanier('Moto')">Ajouter</button></div>
-</div>
-
-<!-- ENERGIE -->
-<div id="energie" class="section hidden">
-<h2>⚡ Énergie & Électronique</h2>
-<p>Panneaux solaires • Télévisions • Accessoires • Gaz</p>
-<div class="card">☀️ Panneau Solaire - 85 000 F <button class="btn" onclick="ajouterPanier('Panneau')">Ajouter</button></div>
-<div class="card">🔥 Gaz - Payer / Réserver - Toutes Villes <br><button class="btn btn-gold" onclick="alert('Gaz réservé à Niamey')">Payer Gaz</button> <button class="btn" onclick="alert('Gaz réservé')">Réserver Gaz</button></div>
-</div>
-
-<!-- SERVICES -->
-<div id="services" class="section hidden">
-<h2>🛠️ Services & Assistance</h2>
-<p>Dépannage • Services à domicile</p>
-<div class="card">🔧 Plombier - Niamey - 5 000 F <button class="btn" onclick="alert('Plombier contacté')">Contacter</button></div>
-<div class="card">💡 Électricien - Niamey <button class="btn" onclick="alert('Électricien contacté')">Contacter</button></div>
-</div>
-
-<!-- BUS -->
-<div id="bus" class="section hidden">
-<h2>🚌 Bus - Toutes Régions + 63 Départements</h2>
-<select id="villeDepart"><option>Niamey</option><option>Zinder</option><option>Maradi</option><option>Agadez</option><option>Tahoua</option><option>Dosso</option><option>Diffa</option><option>Tillabéri</option></select>
-<select id="villeArrivee"><option>Zinder</option><option>Niamey</option><option>Maradi</option><option>Agadez</option></select>
-<select><option>Rimbo</option><option>STM</option><option>SONEF</option><option>Nizar</option><option>EMA</option><option>Salim</option></select>
-<p>Prix : 15 000 F - Tu paies <b>50% = 7 500 F</b> maintenant, 50% à l'embarquement</p>
-<button class="btn btn-gold" onclick="alert('Réservation Bus confirmée - Tu as payé 7 500 F (50%)')">Réserver - Payer 50%</button>
-<h2>🕋 Mecque</h2>
-<p>Ville de départ pour venir à Niamey prendre le vol</p>
-<select><option>Niamey</option><option>Zinder</option><option>Maradi</option><option>Tahoua</option></select>
-<button class="btn" onclick="alert('Mecque réservée')">Réserver Mecque</button>
-</div>
-
-<!-- FORMATION -->
-<div id="formation" class="section hidden">
-<h2>🎓 Formation</h2>
-<select><option>Avec Attestation</option><option>Sans Attestation</option></select>
-<select><option>En Ligne</option><option>En Présence</option></select>
-<div class="card">Informatique - Avec Attestation - En Ligne - 30 000 F <button class="btn" onclick="alert('Inscription Formation')">S'inscrire</button></div>
-<div class="card">Couture - Sans Attestation - En Présence - 20 000 F <button class="btn" onclick="alert('Inscription Formation')">S'inscrire</button></div>
-</div>
-
-<!-- EMPLOI -->
-<div id="emploi" class="section hidden">
-<h2>💼 Emploi - Un Seul Profil Pour Plusieurs Catégories</h2>
-<p>Accessible à tous : Diplômés / Sans diplôme, Femmes / Hommes, Jeunes / Expérimentés</p>
-<input placeholder="Nom Prénom">
-<input placeholder="Téléphone / WhatsApp">
-<select><option>Diplômé</option><option>Sans diplôme</option><option>En formation</option></select>
-<select><option>Femme</option><option>Homme</option></select>
-<select><option>Jeune</option><option>Expérimenté</option></select>
-<p><b>Mes compétences - Coche plusieurs :</b></p>
-<label><input type="checkbox"> Plombier</label><br>
-<label><input type="checkbox"> Électricien</label><br>
-<label><input type="checkbox"> Jardinier</label><br>
-<label><input type="checkbox"> Couture</label><br>
-<label><input type="checkbox"> Chauffeur</label><br>
-<label><input type="checkbox"> Mécanicien</label><br>
-<button class="btn btn-gold" onclick="alert('Ton profil professionnel est publié !')">✅ Publier Mon Profil</button>
-<h2>🤝 Portail des Partenaires & Opportunités - 13 Infos</h2>
-<p>Nom, Prénom, Téléphone, Ville, Domaine, Expérience, Disponibilité, etc. - Formulaire complet partenaire</p>
-</div>
-
-<!-- BOUTIQUE -->
-<div id="boutique" class="section hidden">
-<h2>🏪 Créer Ma Boutique</h2>
-<input placeholder="Nom de la boutique">
-<input type="file" accept="image/*"><small>Logo et photo de couverture</small>
-<textarea placeholder="Description de ta boutique"></textarea>
-<select><option>Niger - Niamey</option><option>Niger - Zinder</option><option>Niger - Maradi</option></select>
-<input placeholder="Téléphone / WhatsApp + Adresse">
-<select><option>Catégories : Élevage</option><option>Jardinage</option><option>Artisanat</option><option>Gaz</option></select>
-<h3>Ajouter mes produits</h3>
-<input type="file" accept="image/*,video/*"><small>Photos / Vidéos</small>
-<input placeholder="Prix en FCFA">
-<input placeholder="Description">
-<input placeholder="Stock">
-<button class="btn btn-gold" onclick="alert('Ta boutique est créée ! Visible dans Galerie Marchande KANDREVO')">✅ Créer Ma Boutique</button>
-</div>
-
-<!-- COMMANDES -->
-<div id="commandes" class="section hidden">
-<h2>📦 Suivi de Commande</h2>
-<div class="card steps">
-1. ✅ Commande reçue<br>
-2. 🎁 Préparation du colis - Le vendeur prépare<br>
-3. 🚚 Expédition - Le colis quitte la boutique<br>
-4. 🛵 En livraison - Tu peux suivre<br>
-5. ✅ Livraison effectuée - Confirme réception<br>
-6. 🔒 Commande clôturée - Historique et paiement<br>
-</div>
-<p>Panier : <span id="panierCount">0</span> produit(s)</p>
-<div id="panierList"></div>
-<button class="btn btn-green" onclick="alert('Commande confirmée ! Suivi activé')">Commander</button>
-</div>
-
-<!-- PAY -->
-<div id="pay" class="section hidden">
-<h2>💰 KANDREVO PAY</h2>
-<div class="wallet"><p>Solde</p><h3 id="solde">50 000 F CFA</h3><p>Portefeuille Central</p></div>
-<br>
-<button class="btn" onclick="deposer()">Déposer - Nita / Amana / Airtel Money</button>
-<button class="btn" onclick="alert('Retrait demandé via Nita / Amana')">Retirer</button>
-<button class="btn btn-gold" onclick="alert('Envoi d argent effectué')">Envoyer de l'argent</button>
-<button class="btn btn-green" onclick="alert('Paiement KANDREVO PAY effectué')">Payer dans KANDREVO</button>
-<h2>🧾 Paiement Factures</h2>
-<button class="btn" onclick="alert('NIGELEC Prépayé payé')">NIGELEC Prépayé</button>
-<button class="btn" onclick="alert('NIGELEC Post-payé payé')">NIGELEC Post-payé</button>
-<button class="btn" onclick="alert('Eau SNU payée')">Eau SNU</button>
-</div>
-
-<!-- SPONSOR -->
-<div id="sponsor" class="section hidden">
-<h2>⭐ Publicité / Sponsoring</h2>
-<div class="card"><b>🌳 Sponsor Espaces Verts</b><br>Soutient plantation et reboisement</div>
-<div class="card"><b>🎪 Sponsor Événements</b><br>Accompagne foires, salons, expositions</div>
-<input placeholder="Nom de l'entreprise">
-<select><option>🥉 Bronze - 1 Catégorie</option><option>🥈 Argent - Plusieurs Catégories</option><option>🥇 Or - Page d'Accueil + Partout</option></select>
-<select><option>Espaces Verts</option><option>Événements</option><option>Autre</option></select>
-<input placeholder="Téléphone / WhatsApp / Email">
-<button class="btn btn-gold" onclick="alert('Demande Sponsor envoyée !')">✅ Devenir Sponsor</button>
-</div>
-
-<!-- ADMIN -->
-<div id="admin" class="section hidden">
-<h2>🔐 SUPER ADMIN - Seul Compte</h2>
-<input type="password" placeholder="Mot de passe SUPER ADMIN">
-<p><b>7 Modules :</b> Utilisateurs, Marketplace, Commandes, Finances, Organisation, Partenariats, Sécurité</p>
-<div class="card"><b>Gestion Catégories</b><br><button class="btn" onclick="alert('Catégorie ajoutée')">➕ Ajouter</button><button class="btn" onclick="alert('Catégorie modifiée')">✏️ Modifier</button><button class="btn" onclick="alert('Catégorie supprimée')">🗑️ Supprimer</button><button class="btn" onclick="alert('Catégories réorganisées')">🔀 Réorganiser</button><button class="btn" onclick="alert('Rubrique désactivée')">✅ / ❌ Activer / Désactiver</button></div>
-<div class="card">🔍 Contrôle publications mal classées<br><button class="btn" onclick="alert('Publication déplacée dans bonne catégorie')">Corriger Publication</button></div>
-</div>
-
-<footer>KANDREVO © 2026 - Marketplace Internationale - Bleu Ciel & Or - Niger • FCFA</footer>
+<div id="jardinage" class="page"><h2>Jardinage</h2><p>Pepinieres - Plantes - Entretien - Irrigation - Plantation - Reboisement</p><div class="card">Plante - 5000 F<br><button class="btn" onclick="ajouterPanier('Plante')">Ajouter</button></div></div>
+<div id="agriculture" class="page"><h2>Agriculture</h2><p>Cereales - Fruits - Legumes - Volaille</p><div class="card">Riz - 25000 F<br><button class="btn" onclick="ajouterPanier('Riz')">Ajouter</button></div></div>
+<div id="auto" class="page"><h2>Auto Moto</h2><p>Voitures - Motos - Pieces detachees</p><div class="card">Moto - 450000 F<br><button class="btn" onclick="ajouterPanier('Moto')">Ajouter</button></div></div>
+<div id="energie" class="page"><h2>Energie</h2><p>Panneaux solaires - Televisions - Accessoires - Gaz</p><div class="card">Panneau Solaire - 85000 F<br><button class="btn" onclick="ajouterPanier('Panneau')">Ajouter</button></div><div class="card">Gaz - Toutes Villes<br><button class="btn btn-gold" onclick="alert('Gaz paye')">Payer Gaz</button></div></div>
+<div id="services" class="page"><h2>Services</h2><p>Depannage - Services a domicile</p><div class="card">Plombier - 5000 F<br><button class="btn" onclick="alert('Plombier contacte')">Contacter</button></div></div>
+<div id="bus" class="page"><h2>Bus - Toutes Regions + 63 Departements</h2><select><option>Niamey</option><option>Zinder</option><option>Maradi</option><option>Agadez</option></select><select><option>Rimbo</option><option>STM</option><option>SONEF</option><option>Nizar</option><option>EMA</option><option>Salim</option></select><p>Prix 15000 F - Tu paies 50 pourcent = 7500 F</p><button class="btn btn-gold" onclick="alert('Bus reserve - 7500 F')">Reserver - Payer 50 pourcent</button><h2>Mecque</h2><button class="btn" onclick="alert('Mecque reservee')">Reserver Mecque</button></div>
+<div id="formation" class="page"><h2>Formation</h2><select><option>Avec Attestation</option><option>Sans Attestation</option></select><select><option>En Ligne</option><option>En Presence</option></select><div class="card">Informatique - 30000 F<br><button class="btn" onclick="alert('Inscription ok')">S inscrire</button></div></div>
+<div id="emploi" class="page"><h2>Emploi - Un Seul Profil</h2><p>Diplomes - Sans diplome - Femmes - Hommes - Jeunes - Experimentes</p><input placeholder="Nom Prenom"><input placeholder="Telephone"><br><label><input type="checkbox"> Plombier</label><br><label><input type="checkbox"> Electricien</label><br><label><input type="checkbox"> Jardinier</label><br><button class="btn btn-gold" onclick="alert('Profil publie')">Publier Mon Profil</button></div>
+<div id="boutique" class="page"><h2>Creer Ma Boutique</h2><input placeholder="Nom boutique"><textarea placeholder="Description"></textarea><input placeholder="Telephone - Adresse"><button class="btn btn-gold" onclick="alert('Boutique creee - Visible Galerie Marchande')">Creer Ma Boutique</button></div>
+<div id="commandes" class="page"><h2>Suivi Commande - 6 Etapes</h2><div class="card">1. Commande recue<br>2. Preparation<br>3. Expedition<br>4. En livraison<br>5. Livraison effectuee<br>6. Commande cloturee</div><p>Panier : <span id="panierCount">0</span></p><div id="panierList"></div><button class="btn btn-green" onclick="alert('Commande confirmee')">Commander</button></div>
+<div id="pay" class="page"><h2>KANDREVO PAY</h2><div class="wallet"><h3>50000 F CFA</h3><p>Portefeuille Central</p></div><br><button class="btn" onclick="alert('Depot Nita - Amana - Airtel Money')">Deposer</button><button class="btn" onclick="alert('Retrait demande')">Retirer</button><button class="btn btn-gold" onclick="alert('Envoi effectue')">Envoyer argent</button><button class="btn btn-green" onclick="alert('Paiement effectue')">Payer dans KANDREVO</button><h2>Factures</h2><button class="btn" onclick="alert('NIGELEC Prepaye paye')">NIGELEC Prepaye</button><button class="btn" onclick="alert('NIGELEC Post-paye paye')">NIGELEC Post-paye</button><button class="btn" onclick="alert('Eau SNU payee')">Eau SNU</button></div>
+<div id="sponsor" class="page"><h2>Sponsoring</h2><div class="card">Sponsor Espaces Verts - Plantation</div><div class="card">Sponsor Evenements - Foires, Salons</div><select><option>Bronze - 1 Categorie</option><option>Argent - Plusieurs</option><option>Or - Page Accueil</option></select><input placeholder="Nom entreprise"><button class="btn btn-gold" onclick="alert('Demande Sponsor envoyee')">Devenir Sponsor</button></div>
+<div id="admin" class="page"><h2>SUPER ADMIN</h2><input type="password" id="mdp" placeholder="Mot de passe"><button class="btn" onclick="verifierAdmin()">Entrer</button><div id="adminContent" style="display:none"><p>Modules : Utilisateurs, Marketplace, Commandes, Finances, Organisation, Partenariats, Securite</p><div class="card"><b>Gestion Categories</b><br><button class="btn" onclick="alert('Ajoutee')">Ajouter</button><button class="btn" onclick="alert('Modifiee')">Modifier</button><button class="btn" onclick="alert('Supprimee')">Supprimer</button><button class="btn" onclick="alert('Reorganisee')">Reorganiser</button></div></div></div>
 
 <script>
-let produits=[
-{name:"Mouton - 45 000 F",cat:"mouton",prix:"45 000 F",emoji:"🐑"},
-{name:"Vache - 250 000 F",cat:"vache",prix:"250 000 F",emoji:"🐄"},
-{name:"Gaz - 6 500 F",cat:"gaz",prix:"6 500 F",emoji:"
+var produits = [
+  {n: "Mouton - 45000 F", e: "Mouton"},
+  {n: "Vache - 250000 F", e: "Vache"},
+  {n: "Gaz - 6500 F", e: "Gaz"},
+  {n: "Moto - 450000 F", e: "Moto"},
+  {n: "Panneau Solaire - 85000 F", e: "Panneau"},
+  {n: "Plante - 5000 F", e: "Plante"}
+];
+var panier = [];
+function afficher(liste){
+  var html = "";
+  for(var i=0;i<liste.length;i++){
+    html += '<div class="card"><b>' + liste[i].n + '</b><br><button class="btn" onclick="ajouterPanier(\'' + liste[i].e + '\')">Ajouter au Panier</button><button class="btn btn-gold" onclick="alert(\'Achete\')">Acheter</button></div>';
+  }
+  document.getElementById("produits").innerHTML = html;
+}
+function ouvrir(id){
+  var pages = document.querySelectorAll(".page");
+  for(var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+  var c = document.getElementById(id);
+  if(c){ c.classList.add("active"); }
+  var btns = document.querySelectorAll("#menu button");
+  for(var j=0;j<btns.length;j++){ btns[j].classList.toggle("active", btns[j].getAttribute("data-page")===id); }
+  window.scrollTo(0,0);
+}
+function ajouterPanier(n){
+  panier.push(n);
+  document.getElementById("panierCount").innerText = panier.length;
+  document.getElementById("panierList").innerHTML = panier.map(function(p){ return "<div class='card'>"+p+"</div>"; }).join("");
+  alert(n + " ajoute au panier");
+}
+function verifierAdmin(){
+  var v = document.getElementById("mdp").value;
+  if(v === "KANDREVO2026"){ document.getElementById("adminContent").style.display="block"; alert("Bienvenue SUPER ADMIN"); }
+  else { alert("Mot de passe faux. Mets : KANDREVO2026"); }
+}
+document.addEventListener("DOMContentLoaded", function(){
+  afficher(produits);
+  var btns = document.querySelectorAll("#menu button");
+  for(var i=0;i<btns.length;i++){ (function(b){ b.addEventListener("click", function(){ ouvrir(b.getAttribute("data-page")); }); })(btns[i]); }
+  var gotos = document.querySelectorAll("[data-goto]");
+  for(var k=0;k<gotos.length;k++){ (function(g){ g.addEventListener("click", function(){ ouvrir(g.getAttribute("data-goto")); }); })(gotos[k]); }
+  document.getElementById("searchInput").addEventListener("input", function(){
+    var q = this.value.toLowerCase();
+    var f = produits.filter(function(p){ return p.n.toLowerCase().indexOf(q) !== -1; });
+    afficher(f.length ? f : produits);
+  });
+});
+afficher(produits);
+</script>
+</body>
+</html>
