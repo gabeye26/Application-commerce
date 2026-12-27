@@ -3,233 +3,253 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KANDREVO - Niger</title>
+<title>KANDREVO - Marketplace Internationale</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#F2F6FF;color:#202b3c}
-header{background:#1E8BD6;color:#fff;padding:14px;position:sticky;top:0;z-index:50;text-align:center}
-header h1{margin:0;color:#FFD700;font-size:28px;letter-spacing:3px}
-.searchbar{max-width:900px;margin:10px auto;padding:0 12px}.searchbar input{width:100%;padding:14px;border-radius:25px;border:none;outline:none}
-main{padding:12px;max-width:1100px;margin:auto;padding-bottom:110px}
-.page{display:none}.page.active{display:block}
-h2{color:#1E8BD6}.card{background:#fff;padding:16px;border-radius:16px;box-shadow:0 2px 10px #ddd;margin:10px 0}
-button{background:#1E8BD6;color:#fff;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;cursor:pointer}
-.btn-or{background:#FFD700;color:#000}.btn-green{background:#00A651}
-input,select,textarea{padding:12px;width:100%;border-radius:10px;border:1px solid #ddd;margin:5px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
-.prod{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px #ddd}
-.prod img{width:100%;height:150px;object-fit:cover}.prod-body{padding:12px}
-.price{font-weight:900;color:#1E8BD6;font-size:16px}
-.badge{background:#FFD700;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
-th,td{border:1px solid #eee;padding:9px}th{background:#1E8BD6;color:#fff}.wrap{overflow-x:auto}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;border-top:1px solid #eee;z-index:100}
-.bottomnav div{text-align:center;font-size:11px;font-weight:bold;color:#888;cursor:pointer}
-.bottomnav div.active{color:#1E8BD6;background:#E8F4FF;border-radius:12px;padding:4px 10px}.bottomnav b{font-size:22px;display:block}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{background:#fff;border-radius:16px;padding:14px 5px;text-align:center;cursor:pointer}.cat b{font-size:30px;display:block}.cat span{font-size:11px;font-weight:bold}
-.filters{display:flex;gap:8px;overflow-x:auto}.filters button{background:#fff;color:#333;border:1px solid #ddd;border-radius:20px}
-.filters button.active{background:#1E8BD6;color:#fff}
-.key-box{background:#FFF8D6;border:2px dashed #FFD700;padding:12px;border-radius:12px;font-size:13px}
-.code-box{background:#E8F4FF;border:2px dashed #1E8BD6;padding:14px;border-radius:12px;text-align:center;font-size:20px;font-weight:900;letter-spacing:4px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f0f8ff;color:#222}
+header{background:linear-gradient(90deg,#87CEEB,#FFD700);padding:15px;text-align:center;position:sticky;top:0;z-index:99}
+header h1{font-size:28px;letter-spacing:2px}
+header p{font-size:13px}
+.search{padding:12px;text-align:center;background:#fff}
+.search input{width:85%;max-width:500px;padding:12px;border-radius:25px;border:2px solid #87CEEB;outline:none}
+nav{display:flex;overflow-x:auto;background:#fff;padding:10px;gap:8px}
+nav button{white-space:nowrap;padding:10px 15px;border:none;border-radius:20px;background:#e8f6ff;cursor:pointer;font-weight:bold}
+nav button.active,nav button:hover{background:#FFD700}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:12px}
+.story{min-width:70px;text-align:center}
+.story div{width:60px;height:60px;border-radius:50%;background:linear-gradient(#87CEEB,#FFD700);display:flex;align-items:center;justify-content:center;font-size:28px;margin:auto}
+.section{padding:12px}
+.card{background:#fff;border-radius:15px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:10px;background:#eee}
+.price{color:#b8860b;font-weight:bold;font-size:18px;margin:5px 0}
+.btn{width:100%;padding:12px;border:none;border-radius:10px;background:#87CEEB;font-weight:bold;cursor:pointer;margin-top:5px}
+.btn-gold{background:#FFD700}
+.btn-green{background:#28a745;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px}
+h2{margin:15px 0 8px;font-size:18px}
+.badge{display:inline-block;background:#FFD700;padding:3px 8px;border-radius:10px;font-size:11px}
+footer{text-align:center;padding:20px;color:#888;font-size:12px}
+.hidden{display:none}
+.steps{font-size:13px;line-height:1.8}
+.wallet{background:linear-gradient(135deg,#87CEEB,#FFD700);padding:20px;border-radius:15px;text-align:center}
+.wallet h3{font-size:32px}
 </style>
 </head>
 <body>
-<header><h1>KANDREVO</h1><p style="margin:4px;font-size:12px;">Achetez - Vendez - Payez - Réservez au Niger</p><div class="searchbar"><input id="recherche" placeholder="🔍 Rechercher : Gaz, Bus, Mecque, SNE, NITA, AMANA..." oninput="recherche()"></div></header>
-<div style="text-align:center;font-size:13px;padding:8px;"><span id="bonjour">👋 Bienvenue</span> | <a href="#" onclick="deconnexion()">Déconnexion</a></div>
-<main>
-<div id="p-accueil" class="page active">
-<div class="card" style="text-align:center;background:#1E8BD6;color:#fff;"><h2 style="color:#fff;margin:0;">Bienvenue sur KANDREVO 🇳🇪</h2><p>Plateforme 100% Niger</p><div id="zone-login"><button class="btn-or" onclick="creerCompte('client')">Créer Compte Client</button> <button class="btn-or" onclick="creerCompte('vendeur')">Créer Compte Vendeur</button><br><br><button onclick="ouvrirLogin()" style="background:#fff;color:#1E8BD6;">Se Connecter</button><p style="font-size:12px;">🔒 Connexion + Code WhatsApp / SMS obligatoire</p></div><div id="zone-connecte" style="display:none;"><p>✅ Tu es connecté et vérifié !</p></div></div>
-<div class="card" id="zone-code" style="display:none;"><h3>🔐 Vérification - Code reçu par WhatsApp / SMS</h3><p>On t'a envoyé un code à 6 chiffres sur WhatsApp / SMS. Tape-le ici :</p><div class="code-box" id="code-affiche">------</div><p style="font-size:12px;">👆 Pour test, le code s'affiche ici. Dans la vraie version, il arrive par WhatsApp / SMS.</p><input id="code-tape" placeholder="Tape ton code à 6 chiffres" maxlength="6"><button onclick="verifierCode()" style="width:100%;">✅ Vérifier Mon Code</button><button onclick="renvoyerCode()" style="width:100%;background:#eee;color:#333;">Renvoyer le Code</button></div>
-<h2>Catégories - Toutes les Rubriques</h2><div class="cats">
-<div class="cat" onclick="aller('categories')"><b>🛍️</b><span>Boutique</span></div>
-<div class="cat" onclick="aller('paiement')"><b>💡</b><span>Paiement</span></div>
-<div class="cat" onclick="aller('commandes')"><b>📦</b><span>Commandes</span></div>
-<div class="cat" onclick="aller('bus')"><b>🚌</b><span>Bus / Transport</span></div>
-<div class="cat" onclick="aller('mecque')"><b>🕋</b><span>Mecque Hajj/Omra</span></div>
-<div class="cat" onclick="aller('depannage')"><b>🔧</b><span>Dépannage</span></div>
-<div class="cat" onclick="aller('services')"><b>🧹</b><span>Services</span></div>
-<div class="cat" onclick="aller('formation')"><b>🎓</b><span>Formation</span></div>
-<div class="cat" onclick="aller('emploi')"><b>💼</b><span>Emploi</span></div>
-<div class="cat" onclick="aller('elevage')"><b>🐑</b><span>Élevage</span></div>
-<div class="cat" onclick="aller('jardinage')"><b>🌱</b><span>Jardinage</span></div>
-<div class="cat" onclick="aller('musique')"><b>🎵</b><span>Musique & Films</span></div>
-<div class="cat" onclick="aller('artisanat')"><b>🎨</b><span>Artisanat</span></div>
-<div class="cat" onclick="aller('paiements')"><b>💰</b><span>Moyens Paiement</span></div>
-<div class="cat" onclick="aller('pub')"><b>📢</b><span>Publicité</span></div>
-<div class="cat" onclick="aller('partenariat')"><b>🤝</b><span>Partenariats</span></div>
-<!-- ADMIN CACHÉ : Il n'apparaît QUE si tu es Admin. Les clients ne le voient pas -->
-<div class="cat" id="cat-admin" style="display:none;background:#FFF8D6;border:2px solid #FFD700;" onclick="aller('admin')"><b>👑</b><span>Admin + Clés - SEUL TOI</span></div>
-</div>
-<div style="text-align:center;margin:10px;"><button onclick="ouvrirAdmin()" style="background:#eee;color:#888;font-size:11px;">🔒 Accès Admin - Propriétaire seulement</button></div>
-<h2>🔥 Produits Populaires - Photos + Prix</h2><div class="filters"><button class="active" onclick="filtrer('tout',this)">Tout</button><button onclick="filtrer('Gaz',this)">Gaz</button><button onclick="filtrer('Bus',this)">Bus</button><button onclick="filtrer('Mecque',this)">Mecque</button><button onclick="filtrer('Élevage',this)">Élevage</button></div><div id="grid-accueil" class="grid"></div>
+
+<header>
+<h1>KANDREVO 👑</h1>
+<p>Marketplace Internationale • Bleu Ciel & Or • Niger • FCFA</p>
+</header>
+
+<div class="search">
+<input id="searchInput" placeholder="🔎 Rechercher : mouton, gaz, moto, formation..." oninput="rechercher()">
+<div id="suggest" style="font-size:12px;color:#555"></div>
 </div>
 
-<div id="p-categories" class="page"><h2>📦 Catalogue Dynamique</h2><div class="filters"><button class="active" onclick="filtrer('tout',this)">Tout</button><button onclick="filtrer('Gaz',this)">Gaz</button><button onclick="filtrer('Bus',this)">Bus</button><button onclick="filtrer('Mecque',this)">Mecque</button><button onclick="filtrer('Élevage',this)">Élevage</button></div><div id="grid-catalogue" class="grid"></div><div class="card"><h3>➕ Vendeur : Ajouter produit</h3><input id="new_nom" placeholder="Nom produit"><input id="new_prix" placeholder="Prix FCFA" type="number"><input id="new_cat" placeholder="Catégorie"><button onclick="ajouterProduit()" style="width:100%;">Ajouter</button></div></div>
-<div id="p-panier" class="page"><h2>🛒 Mon Panier</h2><div id="panier-contenu"></div><div class="card"><h3>Total : <span id="panier-total">0 F</span></h3><button class="btn-green" onclick="commanderPanier()" style="width:100%;">✅ Commander - WhatsApp</button><button onclick="viderPanier()" style="width:100%;background:#eee;color:#333;">Vider Panier</button></div></div>
-<div id="p-compte" class="page"><h2>👤 Mon Compte</h2><div class="card" id="compte-info"></div><div class="card"><h3>Mes Commandes / Réservations</h3><div id="mes-commandes">Aucune</div></div></div>
+<nav>
+<button class="active" onclick="show('accueil',this)">🏠 Accueil</button>
+<button onclick="show('elevage',this)">🐑 Élevage</button>
+<button onclick="show('jardinage',this)">🌳 Jardinage</button>
+<button onclick="show('agriculture',this)">🌾 Agriculture</button>
+<button onclick="show('auto',this)">🚗 Auto / Moto</button>
+<button onclick="show('energie',this)">⚡ Énergie</button>
+<button onclick="show('services',this)">🛠️ Services</button>
+<button onclick="show('bus',this)">🚌 Bus</button>
+<button onclick="show('formation',this)">🎓 Formation</button>
+<button onclick="show('emploi',this)">💼 Emploi</button>
+<button onclick="show('boutique',this)">🏪 Ma Boutique</button>
+<button onclick="show('commandes',this)">📦 Commandes</button>
+<button onclick="show('pay',this)">💰 KANDREVO PAY</button>
+<button onclick="show('sponsor',this)">⭐ Sponsoring</button>
+<button onclick="show('admin',this)">🔐 SUPER ADMIN</button>
+</nav>
 
-<!-- BUS AMÉLIORÉ -->
-<div id="p-bus" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🚌 Réservation Bus - Choisis ta Ville</h2><p>Choisis ta ville de départ et ta destination :</p>
-<div class="card"><h3>🚌 Formulaire Bus - Complet</h3>
-<input id="bus_nom" placeholder="Nom"><input id="bus_prenom" placeholder="Prénom"><input id="bus_tel" placeholder="Téléphone / WhatsApp">
-<label>📍 Ville de Départ :</label><select id="bus_depart"><option>Niamey</option><option>Maradi</option><option>Zinder</option><option>Tahoua</option><option>Agadez</option><option>Dosso</option><option>Tillabéri</option><option>Diffa</option></select>
-<label>🎯 Destination :</label><select id="bus_dest" onchange="calculBus()"><option value="8000">Maradi - 8000 F</option><option value="12000">Zinder - 12000 F</option><option value="7000">Tahoua - 7000 F</option><option value="15000">Agadez - 15000 F</option><option value="3000">Dosso - 3000 F</option><option value="4000">Tillabéri - 4000 F</option><option value="18000">Diffa - 18000 F</option><option value="8000">Niamey - 8000 F</option></select>
-<label>📅 Jour de Réservation :</label><input id="bus_date" type="date">
-<label>🏢 Compagnie :</label><select id="bus_comp"><option>Compagnie 1 - STM / SONEF - À compléter</option><option>Compagnie 2</option><option>Compagnie 3</option><option>Compagnie 4</option></select>
-<label>🎫 Type :</label><select id="bus_type"><option>Je réserve seulement - Je paie après</option><option>J'achète et je paie maintenant</option></select>
-<div class="card" style="background:#FFF8D6;"><p>Montant billet : <b><span id="bus_montant">8000 F</span></b><br>Commission : 200 F<br>Frais : 0 F<br><b>Total à payer : <span id="bus_total">8200 F</span></b></p></div>
-<button onclick="confirmerBus()" style="width:100%;">✅ Confirmer Réservation Bus</button></div>
-<div class="wrap"><table><tr><th>Compagnie</th><th>Trajet</th><th>Prix</th><th>Action</th></tr><tr><td><span class="compagnie" data-nom="COMP1">Compagnie 1</span></td><td>Niamey - Maradi</td><td>8000 F</td><td><button onclick="reserverBus('Niamey-Maradi','COMP1')">Réserver</button></td></tr><tr><td><span class="compagnie" data-nom="COMP2">Compagnie 2</span></td><td>Niamey - Zinder</td><td>12000 F</td><td><button onclick="reserverBus('Niamey-Zinder','COMP2')">Réserver</button></td></tr></table></div></div>
-
-<!-- MECQUE -->
-<div id="p-mecque" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🕋 Voyage Mecque - Hajj / Omra</h2><p>Soit tu verses petit à petit, soit tu réserves, soit tu paies tout.</p><div class="card" style="background:#FFF8D6;"><h3>🕋 Hajj</h3><button onclick="mecqueAction('Hajj - Versement')">💰 Verser - Hajj</button> <button class="btn-or" onclick="mecqueAction('Hajj - Réservation')">📋 Réserver - Hajj</button> <button class="btn-green" onclick="mecqueAction('Hajj - Paiement Total')">✅ Payer Total - Hajj</button></div><div class="card" style="background:#E8F4FF;"><h3>🕋 Omra</h3><button onclick="mecqueAction('Omra - Versement')">💰 Verser - Omra</button> <button class="btn-or" onclick="mecqueAction('Omra - Réservation')">📋 Réserver - Omra</button> <button class="btn-green" onclick="mecqueAction('Omra - Paiement Total')">✅ Payer Total - Omra</button></div><div class="card"><h3>🕋 Formulaire Mecque</h3><input id="mec_nom" placeholder="Nom"><input id="mec_prenom" placeholder="Prénom"><input id="mec_tel" placeholder="Téléphone"><select id="mec_type"><option>Hajj</option><option>Omra</option></select><select id="mec_action"><option>Je veux verser petit à petit</option><option>Je veux réserver seulement</option><option>Je veux payer tout maintenant</option></select><input id="mec_montant" placeholder="Montant à verser FCFA" type="number"><button onclick="confirmerMecque()" style="width:100%;">✅ Confirmer Mecque</button></div></div>
-
-<!-- PAIEMENT -->
-<div id="p-paiement" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>💡 Paiement Facture - SNE / NIGELEC / Eau / Gaz</h2><div class="wrap"><table><tr><th>Service</th><th>Commission</th><th>Statut</th><th>Action</th></tr><tr><td>💡 SNE - Électricité</td><td>50 F</td><td><span class="st" data-k="SNE"></span></td><td><button onclick="payerService('SNE Électricité','SNE')">Payer</button></td></tr><tr><td>💡 NIGELEC</td><td>50 F</td><td><span class="st" data-k="NIGELEC"></span></td><td><button onclick="payerService('NIGELEC','NIGELEC')">Payer</button></td></tr><tr><td>💧 SNU / Eau</td><td>50 F</td><td><span class="st" data-k="SNU"></span></td><td><button onclick="payerService('SNU Eau','SNU')">Payer</button></td></tr><tr><td>🔥 Gaz 12 Kg</td><td>200 F</td><td><span class="st" data-k="GAZ"></span></td><td><button onclick="payerService('Gaz 12 Kg','GAZ')">Réserver</button></td></tr></table></div></div>
-
-<!-- COMMANDES AMÉLIORÉ -->
-<div id="p-commandes" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>📦 Commandes - Qu'est-ce que tu veux commander ?</h2>
-<div class="card"><h3>📦 Nouvelle Commande</h3>
-<input id="f_nom" placeholder="Nom"><input id="f_prenom" placeholder="Prénom"><input id="f_tel" placeholder="Téléphone / WhatsApp"><input id="f_quartier" placeholder="Quartier / Localité">
-<label>🛍️ Qu'est-ce que tu veux commander ?</label><input id="f_cmd" placeholder="Ex: Gaz 12 Kg, Sac Charbon, 10 poulets...">
-<label>💰 C'est combien ? Prix du produit</label><input id="f_mont" placeholder="Montant FCFA" type="number" oninput="calculCommande()">
-<label>🚚 Frais d'expédition / Transport</label><select id="f_transport" onchange="calculCommande()"><option value="500">Transport Niamey ville - 500 F</option><option value="1000">Transport hors ville - 1000 F</option><option value="0">Je viens chercher moi-même - 0 F</option><option value="2000">Livraison rapide - 2000 F</option></select>
-<div class="card" style="background:#FFF8D6;"><p>Produit : <b><span id="calc_produit">0 F</span></b><br>Commission 10% : <b><span id="calc_comm">0 F</span></b><br>Frais d'expédition : <b><span id="calc_trans">500 F</span></b><br><b>Total à payer : <span id="calc_total">0 F</span></b></p></div>
-<button onclick="ajouterCmd()" style="width:100%;">✅ Ajouter Commande</button></div>
-<div class="wrap"><table id="tab1"></table></div></div>
-
-<!-- DEPANNAGE AMÉLIORÉ -->
-<div id="p-depannage" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🔧 Dépannage - 15% - Décris ta panne</h2>
-<div class="card"><h3>🔧 Formulaire Dépannage</h3>
-<input id="dep_nom" placeholder="Nom"><input id="dep_prenom" placeholder="Prénom"><input id="dep_tel" placeholder="Téléphone / WhatsApp">
-<label>🔧 Quel type de dépannage ?</label><select id="dep_type"><option>Plombier - Fuite, Robinet, Tuyau</option><option>Mécanicien - Voiture, Moto</option><option>Climatisation - Installation, Réparation</option><option>Électricien - Panne, Prise, Installation</option><option>Autre</option></select>
-<label>❓ C'est quoi le motif de ta panne ? C'est quoi le problème exactement ?</label><textarea id="dep_motif" placeholder="Ex: Mon robinet fuit depuis 2 jours, l'eau coule partout..."></textarea>
-<label>📍 Ta localité / Quartier ?</label><input id="dep_localite" placeholder="Ex: Niamey, Quartier Plateau, Rue...">
-<button onclick="envoyerDepannage()" style="width:100%;">✅ Envoyer Demande Dépannage</button></div>
-<div class="card"><p>Plombier - Mécanicien - Clim - Électricien - Un technicien te contacte sur WhatsApp.</p></div></div>
-
-<div id="p-services" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🧹 Services</h2><input id="s_type" placeholder="Ménage, Couture, Coiffure..."><input id="s_nom" placeholder="Nom"><input id="s_localite" placeholder="Quartier / Localité"><button onclick="demanderService()" style="width:100%;">Réserver</button></div>
-<div id="p-formation" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🎓 Formation</h2><select id="form_choix"><option>Informatique</option><option>Commerce</option><option>Couture</option><option>Langues</option></select><input id="form_nom" placeholder="Nom"><input id="form_tel" placeholder="Téléphone"><button onclick="inscrire()" style="width:100%;">S'inscrire</button></div>
-<div id="p-emploi" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>💼 Emploi</h2><input id="emploi_nom" placeholder="Nom"><input id="emploi_tel" placeholder="Téléphone"><textarea id="emploi_desc" placeholder="Métier..."></textarea><button onclick="publierEmploi()" style="width:100%;">Publier / Postuler</button></div>
-
-<!-- ELEVAGE AMÉLIORÉ -->
-<div id="p-elevage" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🐑 Élevage - Choisis</h2>
-<div class="cats">
-<div class="cat" onclick="filtrerElevage('Vache')"><b>🐄</b><span>Vaches</span></div>
-<div class="cat" onclick="filtrerElevage('Mouton')"><b>🐑</b><span>Moutons</span></div>
-<div class="cat" onclick="filtrerElevage('Brebis')"><b>🐑</b><span>Brebis</span></div>
-<div class="cat" onclick="filtrerElevage('Chèvre')"><b>🐐</b><span>Chèvres</span></div>
-<div class="cat" onclick="filtrerElevage('Poulet')"><b>🐔</b><span>Volailles / Poulets</span></div>
-<div class="cat" onclick="filtrerElevage('Oeuf')"><b>🥚</b><span>Oeufs</span></div>
-<div class="cat" onclick="filtrerElevage('Autre')"><b>📦</b><span>Autres</span></div>
-<div class="cat" onclick="filtrerElevage('tout')"><b>👁️</b><span>Tout voir</span></div>
+<!-- ACCUEIL -->
+<div id="accueil" class="section">
+<h2>📸 Stories Vendeurs & Partenaires</h2>
+<div class="stories">
+<div class="story"><div>🐑</div>Éleveur</div>
+<div class="story"><div>🌳</div>Jardinage</div>
+<div class="story"><div>🚌</div>Rimbo</div>
+<div class="story"><div>⭐</div>Sponsor Or</div>
+<div class="story"><div>🎓</div>Formation</div>
 </div>
-<div id="grid-elevage" class="grid"></div>
-<div class="card"><h3>🐑 Tu veux autre chose ?</h3><input id="elevage_q" placeholder="Ex: 2 vaches, 50 oeufs..."><button onclick="demander('Élevage : '+document.getElementById('elevage_q').value)" style="width:100%;">Demander Élevage</button></div></div>
 
-<div id="p-jardinage" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🌱 Jardinage</h2><div class="card"><p>Plantes - Semences - Entretien</p><button onclick="demander('Jardinage')">Demander</button></div></div>
-<div id="p-musique" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🎵 Musique & Films</h2><div class="wrap"><table><tr><th>Type</th><th>Prix</th><th>Artiste</th><th>Commission</th><th>Acheter</th></tr><tr><td>Album Audio</td><td>500 F</td><td>400 F</td><td>100 F</td><td><button onclick="payerService('Album Audio','MUSIQUE')">Acheter</button></td></tr><tr><td>Film Français</td><td>2700 F</td><td>2500 F</td><td>200 F</td><td><button onclick="payerService('Film Français','MUSIQUE')">Acheter</button></td></tr></table></div></div>
-<div id="p-artisanat" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🎨 Artisanat</h2><div class="card"><p>Visite 0 F - Artiste 90% - KANDREVO 10%</p><button onclick="demander('Artisanat')">Voir Artisanat</button></div></div>
-<div id="p-produits" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>📋 Produits</h2><button onclick="aller('categories')">Aller au Catalogue</button></div>
-<div id="p-pub" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>📢 Publicité</h2><input id="pub_nom" placeholder="Entreprise"><input id="pub_tel" placeholder="Téléphone"><button onclick="publierPub()" style="width:100%;">Publier</button></div>
-<div id="p-partenariat" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>🤝 Partenariats</h2><input id="part_nom" placeholder="Nom / Entreprise"><input id="part_tel" placeholder="Téléphone"><button onclick="publierPart()" style="width:100%;">Devenir Partenaire</button></div>
+<h2>🔥 Offres Spéciales & Produits Proches de Toi</h2>
+<div class="grid" id="produits"></div>
 
-<div id="p-paiements" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>💰 Moyens de Paiement - Statut En Attente / Actif</h2><div class="key-box"><b>STATUT :</b><br>🟠 Orange : <span class="st" data-k="ORANGE"></span><br>🔵 Moov : <span class="st" data-k="MOOV"></span><br>🔴 Airtel : <span class="st" data-k="AIRTEL"></span><br>🟢 Flooz : <span class="st" data-k="FLOOZ"></span><br>🔵 Wave : <span class="st" data-k="WAVE"></span><br>🏦 Banque : <span class="st" data-k="BANQUE"></span><br>🏦 RTL : <span class="st" data-k="RTL"></span><br>💡 SNE : <span class="st" data-k="SNE"></span><br>💡 NIGELEC : <span class="st" data-k="NIGELEC"></span><br>💧 SNU : <span class="st" data-k="SNU"></span><br>🔥 Gaz : <span class="st" data-k="GAZ"></span><br>💰 NITA : <span class="st" data-k="NITA"></span><br>💰 AMANA : <span class="st" data-k="AMANA"></span></div><div class="wrap"><table><tr><th>Moyen</th><th>Statut</th><th>Choisir</th></tr><tr><td>🟠 Orange Money</td><td><span class="st" data-k="ORANGE"></span></td><td><button onclick="choisir('Orange Money','ORANGE')">Choisir</button></td></tr><tr><td>🔵 Moov Money</td><td><span class="st" data-k="MOOV"></span></td><td><button onclick="choisir('Moov Money','MOOV')">Choisir</button></td></tr><tr><td>🔴 Airtel Money</td><td><span class="st" data-k="AIRTEL"></span></td><td><button onclick="choisir('Airtel Money','AIRTEL')">Choisir</button></td></tr><tr><td>🟢 Flooz</td><td><span class="st" data-k="FLOOZ"></span></td><td><button onclick="choisir('Flooz','FLOOZ')">Choisir</button></td></tr><tr><td>💰 NITA</td><td><span class="st" data-k="NITA"></span></td><td><button onclick="choisir('NITA','NITA')">Choisir</button></td></tr><tr><td>💰 AMANA</td><td><span class="st" data-k="AMANA"></span></td><td><button onclick="choisir('AMANA','AMANA')">Choisir</button></td></tr></table></div></div>
-
-<!-- ADMIN - CACHÉ - SEUL L'ADMIN VOIT ÇA -->
-<div id="p-admin" class="page"><button onclick="aller('accueil')">⬅ Accueil</button><h2>👑 Admin - SEUL TOI - Ne pas montrer aux clients</h2><div class="card"><p id="stats"></p><button onclick="voirStats()">Actualiser Stats</button></div>
-<div class="card"><h3>🔑 1 - MOYENS DE PAIEMENT</h3><input id="k_orange" placeholder="🟠 Clé Orange Money"><input id="k_moov" placeholder="🔵 Clé Moov Money"><input id="k_airtel" placeholder="🔴 Clé Airtel Money"><input id="k_flooz" placeholder="🟢 Clé Flooz"><input id="k_wave" placeholder="🔵 Clé Wave"><input id="k_banque" placeholder="🏦 Clé Banque"><input id="k_rtl" placeholder="🏦 Clé RTL"><input id="k_nita" placeholder="💰 Clé NITA"><input id="k_amana" placeholder="💰 Clé AMANA"></div>
-<div class="card"><h3>🔑 2 - FACTURES</h3><input id="k_sne" placeholder="💡 Clé SNE"><input id="k_nigelec" placeholder="💡 Clé NIGELEC"><input id="k_snu" placeholder="💧 Clé SNU / Eau"><input id="k_gaz" placeholder="🔥 Clé Gaz"></div>
-<div class="card"><h3>🚌 3 - BUS - NOMS + CLÉS</h3><input id="bus_nom1" placeholder="🚌 Compagnie Bus 1 - Nom ex: STM"><input id="k_bus1" placeholder="🚌 Clé Bus 1"><input id="bus_nom2" placeholder="🚌 Compagnie Bus 2 - Nom ex: SONEF"><input id="k_bus2" placeholder="🚌 Clé Bus 2"><input id="bus_nom3" placeholder="🚌 Compagnie Bus 3 - Nom"><input id="k_bus3" placeholder="🚌 Clé Bus 3"><input id="bus_nom4" placeholder="🚌 Compagnie Bus 4 - Nom"><input id="k_bus4" placeholder="🚌 Clé Bus 4"></div>
-<div class="card"><h3>🕋 4 - MECQUE - AGENCES + CLÉS</h3><input id="mec_ag1" placeholder="🕋 Agence Mecque 1 - Nom"><input id="k_mec1" placeholder="🕋 Clé Mecque 1"><input id="mec_ag2" placeholder="🕋 Agence Mecque 2 - Nom"><input id="k_mec2" placeholder="🕋 Clé Mecque 2"><input id="k_autre" placeholder="Autre App - Clé"><button class="btn-green" onclick="sauverCles()" style="width:100%;">💾 SAUVEGARDER MES CLÉS</button><p id="msg-cles"></p></div></div>
-</main>
-<div class="bottomnav">
-<div id="nav-accueil" class="active" onclick="aller('accueil')"><b>🏠</b>Accueil</div>
-<div id="nav-categories" onclick="aller('categories')"><b>🛍️</b>Catégories</div>
-<div id="nav-panier" onclick="aller('panier')"><b>🛒</b>Panier <span id="cartBadge"></span></div>
-<div id="nav-compte" onclick="aller('compte')"><b>👤</b>Compte</div>
+<h2>🏪 Boutiques Recommandées</h2>
+<div class="card"><b>Boutique Aïcha</b> - Niamey • Élevage • ⭐ 4.9 <br><button class="btn" onclick="show('boutique')">Voir Boutique</button></div>
+<div class="card"><b>Boutique Harouna</b> - Zinder • Jardinage • ⭐ 4.8 <br><button class="btn" onclick="show('boutique')">Voir Boutique</button></div>
 </div>
+
+<!-- ELEVAGE -->
+<div id="elevage" class="section hidden">
+<h2>🐑 Élevage - 3 Espaces</h2>
+<div class="card"><b>1. Acheter des animaux</b><br>Moutons, Vaches, Chèvres, Volailles<br><button class="btn" onclick="filtrer('mouton')">Voir Moutons</button></div>
+<div class="card"><b>2. Ma Boutique d'Élevage</b><br>Chaque éleveur a sa propre boutique<br><button class="btn btn-gold" onclick="show('boutique')">Créer Ma Boutique d'Élevage</button></div>
+<div class="card"><b>3. Services & Matériel</b><br>Alimentation, Vétérinaires, Équipements, Transport<br><button class="btn" onclick="alert('Vétérinaire le plus proche : Niamey - 90 00 00 00')">Trouver Vétérinaire</button></div>
+<div class="grid" id="elevageList"></div>
+</div>
+
+<!-- JARDINAGE -->
+<div id="jardinage" class="section hidden">
+<h2>🌳 Jardinage - 8 Rubriques</h2>
+<p>Pépinières • Plantes • Entretien • Irrigation • Plantation • Reboisement • Outils • Décoration</p>
+<div class="card">🌱 Plante Ornementale - 5 000 F <button class="btn" onclick="ajouterPanier('Plante')">Ajouter au Panier</button></div>
+<div class="card">🌳 Sponsor Espaces Verts - Soutiens la plantation <button class="btn btn-gold" onclick="show('sponsor')">Devenir Sponsor</button></div>
+</div>
+
+<!-- AGRICULTURE -->
+<div id="agriculture" class="section hidden">
+<h2>🌾 Agriculture & Alimentation</h2>
+<p>Céréales • Fruits • Légumes • Volaille</p>
+<div class="card">🍚 Riz - 25 000 F / sac <button class="btn" onclick="ajouterPanier('Riz')">Ajouter</button></div>
+<div class="card">🥭 Mangues - 2 000 F <button class="btn" onclick="ajouterPanier('Mangues')">Ajouter</button></div>
+</div>
+
+<!-- AUTO -->
+<div id="auto" class="section hidden">
+<h2>🚗 Automobiles & Motos</h2>
+<p>Voitures • Motos • Pièces détachées</p>
+<div class="card">🏍️ Moto - 450 000 F <button class="btn" onclick="ajouterPanier('Moto')">Ajouter</button></div>
+</div>
+
+<!-- ENERGIE -->
+<div id="energie" class="section hidden">
+<h2>⚡ Énergie & Électronique</h2>
+<p>Panneaux solaires • Télévisions • Accessoires • Gaz</p>
+<div class="card">☀️ Panneau Solaire - 85 000 F <button class="btn" onclick="ajouterPanier('Panneau')">Ajouter</button></div>
+<div class="card">🔥 Gaz - Payer / Réserver - Toutes Villes <br><button class="btn btn-gold" onclick="alert('Gaz réservé à Niamey')">Payer Gaz</button> <button class="btn" onclick="alert('Gaz réservé')">Réserver Gaz</button></div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" class="section hidden">
+<h2>🛠️ Services & Assistance</h2>
+<p>Dépannage • Services à domicile</p>
+<div class="card">🔧 Plombier - Niamey - 5 000 F <button class="btn" onclick="alert('Plombier contacté')">Contacter</button></div>
+<div class="card">💡 Électricien - Niamey <button class="btn" onclick="alert('Électricien contacté')">Contacter</button></div>
+</div>
+
+<!-- BUS -->
+<div id="bus" class="section hidden">
+<h2>🚌 Bus - Toutes Régions + 63 Départements</h2>
+<select id="villeDepart"><option>Niamey</option><option>Zinder</option><option>Maradi</option><option>Agadez</option><option>Tahoua</option><option>Dosso</option><option>Diffa</option><option>Tillabéri</option></select>
+<select id="villeArrivee"><option>Zinder</option><option>Niamey</option><option>Maradi</option><option>Agadez</option></select>
+<select><option>Rimbo</option><option>STM</option><option>SONEF</option><option>Nizar</option><option>EMA</option><option>Salim</option></select>
+<p>Prix : 15 000 F - Tu paies <b>50% = 7 500 F</b> maintenant, 50% à l'embarquement</p>
+<button class="btn btn-gold" onclick="alert('Réservation Bus confirmée - Tu as payé 7 500 F (50%)')">Réserver - Payer 50%</button>
+<h2>🕋 Mecque</h2>
+<p>Ville de départ pour venir à Niamey prendre le vol</p>
+<select><option>Niamey</option><option>Zinder</option><option>Maradi</option><option>Tahoua</option></select>
+<button class="btn" onclick="alert('Mecque réservée')">Réserver Mecque</button>
+</div>
+
+<!-- FORMATION -->
+<div id="formation" class="section hidden">
+<h2>🎓 Formation</h2>
+<select><option>Avec Attestation</option><option>Sans Attestation</option></select>
+<select><option>En Ligne</option><option>En Présence</option></select>
+<div class="card">Informatique - Avec Attestation - En Ligne - 30 000 F <button class="btn" onclick="alert('Inscription Formation')">S'inscrire</button></div>
+<div class="card">Couture - Sans Attestation - En Présence - 20 000 F <button class="btn" onclick="alert('Inscription Formation')">S'inscrire</button></div>
+</div>
+
+<!-- EMPLOI -->
+<div id="emploi" class="section hidden">
+<h2>💼 Emploi - Un Seul Profil Pour Plusieurs Catégories</h2>
+<p>Accessible à tous : Diplômés / Sans diplôme, Femmes / Hommes, Jeunes / Expérimentés</p>
+<input placeholder="Nom Prénom">
+<input placeholder="Téléphone / WhatsApp">
+<select><option>Diplômé</option><option>Sans diplôme</option><option>En formation</option></select>
+<select><option>Femme</option><option>Homme</option></select>
+<select><option>Jeune</option><option>Expérimenté</option></select>
+<p><b>Mes compétences - Coche plusieurs :</b></p>
+<label><input type="checkbox"> Plombier</label><br>
+<label><input type="checkbox"> Électricien</label><br>
+<label><input type="checkbox"> Jardinier</label><br>
+<label><input type="checkbox"> Couture</label><br>
+<label><input type="checkbox"> Chauffeur</label><br>
+<label><input type="checkbox"> Mécanicien</label><br>
+<button class="btn btn-gold" onclick="alert('Ton profil professionnel est publié !')">✅ Publier Mon Profil</button>
+<h2>🤝 Portail des Partenaires & Opportunités - 13 Infos</h2>
+<p>Nom, Prénom, Téléphone, Ville, Domaine, Expérience, Disponibilité, etc. - Formulaire complet partenaire</p>
+</div>
+
+<!-- BOUTIQUE -->
+<div id="boutique" class="section hidden">
+<h2>🏪 Créer Ma Boutique</h2>
+<input placeholder="Nom de la boutique">
+<input type="file" accept="image/*"><small>Logo et photo de couverture</small>
+<textarea placeholder="Description de ta boutique"></textarea>
+<select><option>Niger - Niamey</option><option>Niger - Zinder</option><option>Niger - Maradi</option></select>
+<input placeholder="Téléphone / WhatsApp + Adresse">
+<select><option>Catégories : Élevage</option><option>Jardinage</option><option>Artisanat</option><option>Gaz</option></select>
+<h3>Ajouter mes produits</h3>
+<input type="file" accept="image/*,video/*"><small>Photos / Vidéos</small>
+<input placeholder="Prix en FCFA">
+<input placeholder="Description">
+<input placeholder="Stock">
+<button class="btn btn-gold" onclick="alert('Ta boutique est créée ! Visible dans Galerie Marchande KANDREVO')">✅ Créer Ma Boutique</button>
+</div>
+
+<!-- COMMANDES -->
+<div id="commandes" class="section hidden">
+<h2>📦 Suivi de Commande</h2>
+<div class="card steps">
+1. ✅ Commande reçue<br>
+2. 🎁 Préparation du colis - Le vendeur prépare<br>
+3. 🚚 Expédition - Le colis quitte la boutique<br>
+4. 🛵 En livraison - Tu peux suivre<br>
+5. ✅ Livraison effectuée - Confirme réception<br>
+6. 🔒 Commande clôturée - Historique et paiement<br>
+</div>
+<p>Panier : <span id="panierCount">0</span> produit(s)</p>
+<div id="panierList"></div>
+<button class="btn btn-green" onclick="alert('Commande confirmée ! Suivi activé')">Commander</button>
+</div>
+
+<!-- PAY -->
+<div id="pay" class="section hidden">
+<h2>💰 KANDREVO PAY</h2>
+<div class="wallet"><p>Solde</p><h3 id="solde">50 000 F CFA</h3><p>Portefeuille Central</p></div>
+<br>
+<button class="btn" onclick="deposer()">Déposer - Nita / Amana / Airtel Money</button>
+<button class="btn" onclick="alert('Retrait demandé via Nita / Amana')">Retirer</button>
+<button class="btn btn-gold" onclick="alert('Envoi d argent effectué')">Envoyer de l'argent</button>
+<button class="btn btn-green" onclick="alert('Paiement KANDREVO PAY effectué')">Payer dans KANDREVO</button>
+<h2>🧾 Paiement Factures</h2>
+<button class="btn" onclick="alert('NIGELEC Prépayé payé')">NIGELEC Prépayé</button>
+<button class="btn" onclick="alert('NIGELEC Post-payé payé')">NIGELEC Post-payé</button>
+<button class="btn" onclick="alert('Eau SNU payée')">Eau SNU</button>
+</div>
+
+<!-- SPONSOR -->
+<div id="sponsor" class="section hidden">
+<h2>⭐ Publicité / Sponsoring</h2>
+<div class="card"><b>🌳 Sponsor Espaces Verts</b><br>Soutient plantation et reboisement</div>
+<div class="card"><b>🎪 Sponsor Événements</b><br>Accompagne foires, salons, expositions</div>
+<input placeholder="Nom de l'entreprise">
+<select><option>🥉 Bronze - 1 Catégorie</option><option>🥈 Argent - Plusieurs Catégories</option><option>🥇 Or - Page d'Accueil + Partout</option></select>
+<select><option>Espaces Verts</option><option>Événements</option><option>Autre</option></select>
+<input placeholder="Téléphone / WhatsApp / Email">
+<button class="btn btn-gold" onclick="alert('Demande Sponsor envoyée !')">✅ Devenir Sponsor</button>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="section hidden">
+<h2>🔐 SUPER ADMIN - Seul Compte</h2>
+<input type="password" placeholder="Mot de passe SUPER ADMIN">
+<p><b>7 Modules :</b> Utilisateurs, Marketplace, Commandes, Finances, Organisation, Partenariats, Sécurité</p>
+<div class="card"><b>Gestion Catégories</b><br><button class="btn" onclick="alert('Catégorie ajoutée')">➕ Ajouter</button><button class="btn" onclick="alert('Catégorie modifiée')">✏️ Modifier</button><button class="btn" onclick="alert('Catégorie supprimée')">🗑️ Supprimer</button><button class="btn" onclick="alert('Catégories réorganisées')">🔀 Réorganiser</button><button class="btn" onclick="alert('Rubrique désactivée')">✅ / ❌ Activer / Désactiver</button></div>
+<div class="card">🔍 Contrôle publications mal classées<br><button class="btn" onclick="alert('Publication déplacée dans bonne catégorie')">Corriger Publication</button></div>
+</div>
+
+<footer>KANDREVO © 2026 - Marketplace Internationale - Bleu Ciel & Or - Niger • FCFA</footer>
+
 <script>
-// ===== CONFIG - CLÉS - EN HAUT DU CODE =====
-const CONFIG = {ORANGE:"",MOOV:"",AIRTEL:"",FLOOZ:"",WAVE:"",BANQUE:"",RTL:"",NITA:"",AMANA:"",SNE:"",NIGELEC:"",SNU:"",GAZ:"",BUS1:"",BUS2:"",BUS3:"",BUS4:"",MECQUE:"",COMPAGNIE_BUS_1:"Compagnie 1 - STM",COMPAGNIE_BUS_2:"Compagnie 2 - SONEF",COMPAGNIE_BUS_3:"Compagnie 3",COMPAGNIE_BUS_4:"Compagnie 4",WHATSAPP:"22790000000"};
-// CODE SECRET ADMIN - SEUL TOI TU LE CONNAIS - Change-le ici si tu veux. Par défaut : 1234
-const CODE_ADMIN_SECRET = "1234";
-// ===== FIN CONFIG =====
-let CLES = JSON.parse(localStorage.getItem("kandrevo_cles")||"{}");
-let NOMS = JSON.parse(localStorage.getItem("kandrevo_noms")||"{}");
-let codeEnAttente = ""; let compteEnAttente = null;
-function getCle(n){return CLES[n] || CONFIG[n] || "";}
-function getNomBus(code,defaut){return NOMS[code] || CONFIG[code] || defaut;}
-function majStatuts(){document.querySelectorAll('.st').forEach(e=>{let k=getCle(e.dataset.k);e.textContent=k?"✅ Actif":"⏳ En attente - WhatsApp";});document.querySelectorAll('.compagnie').forEach(e=>{e.textContent=getNomBus(e.dataset.nom,"Compagnie");});}
-// --- ADMIN CACHÉ ---
-function ouvrirAdmin(){let code=prompt("🔒 Code Admin - Propriétaire seulement :\nTape ton code secret Admin :");if(code===CODE_ADMIN_SECRET){document.getElementById('cat-admin').style.display='block';aller('admin');alert("✅ Bienvenue Patron ! Admin débloqué.");}else{alert("❌ Code faux. Tu n'es pas Admin.");}}
-function verifierSiAdmin(){if(user && user.role==='admin'){document.getElementById('cat-admin').style.display='block';}}
-// --- AUTH PAR CODE WHATSAPP / SMS ---
-function genererCode(){return Math.floor(100000+Math.random()*900000).toString();}
-function envoyerCode(nom,tel){codeEnAttente=genererCode();document.getElementById('zone-code').style.display='block';document.getElementById('code-affiche').textContent=codeEnAttente;alert("📲 Code envoyé par WhatsApp / SMS au "+tel+"\n\nPour le test, le code est : "+codeEnAttente+"\n\nDans la vraie version, le code arrive sur WhatsApp / SMS, pas sur l'écran.");window.scrollTo(0,0);}
-function verifierCode(){let tape=document.getElementById('code-tape').value;if(tape===codeEnAttente && compteEnAttente){user=compteEnAttente;localStorage.setItem("kandrevo_session",JSON.stringify(user));let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");users.push(user);localStorage.setItem("kandrevo_users",JSON.stringify(users));document.getElementById('zone-code').style.display='none';majAcc();majCompte();verifierSiAdmin();alert("✅ Compte vérifié ! Bienvenue "+user.nom+" !");}else{alert("❌ Code faux. Vérifie le code reçu sur WhatsApp / SMS.");}}
-function renvoyerCode(){if(compteEnAttente){envoyerCode(compteEnAttente.nom,compteEnAttente.tel);}else{alert("Crée d'abord un compte.");}}
-function creerCompte(role){let n=prompt("Ton nom ?");if(!n)return;let prenom=prompt("Ton prénom ?")||"";let t=prompt("Ton numéro WhatsApp ?");if(!t)return;let mdp=prompt("Choisis un mot de passe ?");if(!mdp)return;compteEnAttente={nom:n+" "+prenom,tel:t,mdp:mdp,role:role,verifie:false};envoyerCode(n,t);}
-function ouvrirLogin(){let t=prompt("Ton numéro WhatsApp ?");if(!t)return;let mdp=prompt("Mot de passe ?");if(!mdp)return;let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");let u=users.find(x=>x.tel===t&&x.mdp===mdp);if(!u){alert("Compte introuvable. Crée un compte. On va t'envoyer un code.");return;}user=u;localStorage.setItem("kandrevo_session",JSON.stringify(user));majAcc();majCompte();verifierSiAdmin();alert("Bienvenue "+u.nom+" !");}
-function sauverCles(){CLES={ORANGE:document.getElementById('k_orange').value,MOOV:document.getElementById('k_moov').value,AIRTEL:document.getElementById('k_airtel').value,FLOOZ:document.getElementById('k_flooz').value,WAVE:document.getElementById('k_wave').value,BANQUE:document.getElementById('k_banque').value,RTL:document.getElementById('k_rtl').value,NITA:document.getElementById('k_nita').value,AMANA:document.getElementById('k_amana').value,SNE:document.getElementById('k_sne').value,NIGELEC:document.getElementById('k_nigelec').value,SNU:document.getElementById('k_snu').value,GAZ:document.getElementById('k_gaz').value,BUS1:document.getElementById('k_bus1').value,BUS2:document.getElementById('k_bus2').value,BUS3:document.getElementById('k_bus3').value,BUS4:document.getElementById('k_bus4').value,MECQUE:document.getElementById('k_mec1').value,AUTRE:document.getElementById('k_autre').value};NOMS={COMP1:document.getElementById('bus_nom1').value,COMP2:document.getElementById('bus_nom2').value,COMP3:document.getElementById('bus_nom3').value,COMP4:document.getElementById('bus_nom4').value,AG1:document.getElementById('mec_ag1').value,AG2:document.getElementById('mec_ag2').value};localStorage.setItem("kandrevo_cles",JSON.stringify(CLES));localStorage.setItem("kandrevo_noms",JSON.stringify(NOMS));majStatuts();document.getElementById('msg-cles').textContent="✅ Clés sauvegardées !";alert("✅ Clés sauvegardées !");}
-function payerService(nom,code){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}let k=getCle(code);if(k){alert("✅ Paiement réel : "+nom);}else{alert("Service : "+nom+"\n⏳ Clé pas encore reçue. Confirmation WhatsApp.");}aller('paiements');}
-function choisir(nom,code){let k=getCle(code);if(k){alert("✅ "+nom+" ACTIF !");}else{alert("Tu as choisi : "+nom+"\n⏳ En attente. Pour le moment WhatsApp.");}}
-function calculBus(){let v=parseInt(document.getElementById('bus_dest').value);document.getElementById('bus_montant').textContent=v.toLocaleString()+" F";document.getElementById('bus_total').textContent=(v+200).toLocaleString()+" F";}
-function reserverBus(trajet,comp){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}let nomComp=getNomBus(comp,"Compagnie");alert("🚌 Bus\nCompagnie : "+nomComp+"\nTrajet : "+trajet);}
-function confirmerBus(){let n=document.getElementById('bus_nom').value;let pr=document.getElementById('bus_prenom').value;let dep=document.getElementById('bus_depart').value;let dest=document.getElementById('bus_dest').selectedOptions[0].text;let date=document.getElementById('bus_date').value;let ty=document.getElementById('bus_type').value;if(!n||!date){alert("Remplis Nom et Jour de réservation");return;}alert("✅ Bus réservé pour "+n+" "+pr+"\nDe : "+dep+"\nVers : "+dest+"\nJour : "+date+"\nType : "+ty+"\nOn te contacte WhatsApp.");}
-function mecqueAction(action){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}alert("🕋 "+action+"\nStatut : En attente - WhatsApp\nTu peux verser, réserver, ou payer tout.");}
-function confirmerMecque(){let n=document.getElementById('mec_nom').value;let ty=document.getElementById('mec_type').value;let act=document.getElementById('mec_action').value;let m=document.getElementById('mec_montant').value;if(!n){alert("Remplis Nom");return;}alert("✅ Mecque confirmé pour "+n+"\nType : "+ty+"\nAction : "+act+"\nMontant : "+(m||"À préciser")+" F");}
-function calculCommande(){let m=parseInt(document.getElementById('f_mont').value)||0;let tr=parseInt(document.getElementById('f_transport').value)||0;let comm=Math.round(m*0.10);document.getElementById('calc_produit').textContent=m.toLocaleString()+" F";document.getElementById('calc_comm').textContent=comm.toLocaleString()+" F";document.getElementById('calc_trans').textContent=tr.toLocaleString()+" F";document.getElementById('calc_total').textContent=(m+comm+tr).toLocaleString()+" F";}
-function ajouterCmd(){let n=document.getElementById('f_nom').value;let pr=document.getElementById('f_prenom').value;let c=document.getElementById('f_cmd').value;let m=parseInt(document.getElementById('f_mont').value);let tr=parseInt(document.getElementById('f_transport').value)||0;let q=document.getElementById('f_quartier').value;if(!n||!c||!m){alert("Remplis Nom, Qu'est-ce que tu veux commander ?, Montant");return;}let comm=Math.round(m*0.10);let total=m+comm+tr;commandes.push({nom:n+" "+pr,items:c+" (Quartier: "+q+", Transport: "+tr+" F)",m:total});localStorage.setItem("kandrevo_cmd",JSON.stringify(commandes));affCmd();alert("✅ Commande ajoutée !\n"+c+"\nProduit : "+m+" F\nCommission : "+comm+" F\nFrais expédition : "+tr+" F\nTotal : "+total+" F");}
-function envoyerDepannage(){let type=document.getElementById('dep_type').value;let motif=document.getElementById('dep_motif').value;let loc=document.getElementById('dep_localite').value;let nom=document.getElementById('dep_nom').value;if(!motif||!loc){alert("Remplis : C'est quoi le problème ? + Ta localité");return;}alert("✅ Dépannage envoyé !\nNom : "+nom+"\nType : "+type+"\nMotif / Problème : "+motif+"\nLocalité : "+loc+"\nUn technicien te contacte sur WhatsApp.");}
-let BASE=[
-{id:1,nom:"Gaz 12 Kg",cat:"Gaz",prix:6500,comm:200,transport:500,img:"https://images.unsplash.com/photo-1584267385494-9fdd9a71ad75?w=600",desc:"Bouteille Gaz 12 Kg"},
-{id:2,nom:"Gaz 6 Kg",cat:"Gaz",prix:3000,comm:200,transport:500,img:"https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600",desc:"Bouteille Gaz 6 Kg"},
-{id:3,nom:"Sac Charbon",cat:"Gaz",prix:7000,comm:200,transport:1000,img:"https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=600",desc:"Sac Charbon"},
-{id:4,nom:"Billet Bus Niamey-Maradi",cat:"Bus",prix:8000,comm:200,transport:0,img:"https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=600",desc:"Bus Niamey - Maradi"},
-{id:5,nom:"Billet Bus Niamey-Zinder",cat:"Bus",prix:12000,comm:200,transport:0,img:"https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600",desc:"Bus Niamey - Zinder"},
-{id:6,nom:"Hajj - Versement",cat:"Mecque",prix:0,comm:0,transport:0,img:"https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=600",desc:"Hajj - Versement"},
-{id:7,nom:"Omra - Versement",cat:"Mecque",prix:0,comm:0,transport:0,img:"https://images.unsplash.com/photo-1512632578888-169bbbc64f33?w=600",desc:"Omra - Versement"},
-{id:8,nom:"Mouton",cat:"Élevage",sous:"Mouton",prix:45000,comm:4500,transport:2000,img:"https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600",desc:"Mouton sain"},
-{id:9,nom:"Vache",cat:"Élevage",sous:"Vache",prix:350000,comm:35000,transport:5000,img:"https://images.unsplash.com/photo-1546445317-29f4545e9d53?w=600",desc:"Vache - Élevage"},
-{id:10,nom:"Brebis",cat:"Élevage",sous:"Brebis",prix:40000,comm:4000,transport:2000,img:"https://images.unsplash.com/photo-1484557985045-edf25e08da73?w=600",desc:"Brebis"},
-{id:11,nom:"Chèvre",cat:"Élevage",sous:"Chèvre",prix:30000,comm:3000,transport:2000,img:"https://images.unsplash.com/photo-1524024973431-2ad916746881?w=600",desc:"Chèvre"},
-{id:12,nom:"Poulets (10)",cat:"Élevage",sous:"Poulet",prix:25000,comm:2500,transport:1000,img:"https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600",desc:"10 Poulets - Volailles"},
-{id:13,nom:"Oeufs (30)",cat:"Élevage",sous:"Oeuf",prix:3000,comm:300,transport:500,img:"https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600",desc:"30 Oeufs frais"},
-{id:14,nom:"Album Audio",cat:"Musique",prix:500,comm:100,transport:0,img:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600",desc:"Album Audio Niger"},
-{id:15,nom:"Tissu Artisanal",cat:"Artisanat",prix:12000,comm:1200,transport:500,img:"https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?w=600",desc:"Tissu fait main"}
-];
-let produits=JSON.parse(localStorage.getItem("kandrevo_prod")||"null")||BASE;
-let panier=JSON.parse(localStorage.getItem("kandrevo_panier")||"[]");
-let commandes=JSON.parse(localStorage.getItem("kandrevo_cmd")||"[]");
-let user=JSON.parse(localStorage.getItem("kandrevo_session")||"null");
-let filtre='tout';
-function render(){let f=produits.filter(p=>filtre==='tout'||p.cat===filtre);let h=f.map(p=>'<div class="prod"><img src="'+p.img+'"><div class="prod-body"><span class="badge">'+p.cat+'</span><h3>'+p.nom+'</h3><p>'+p.desc+'</p><div><span class="price">'+(p.prix? p.prix.toLocaleString()+' F':'Versement')+'</span></div><button onclick="ajPanier('+p.id+')" style="width:100%;">🛒 Ajouter au Panier</button></div></div>').join('');document.getElementById('grid-accueil').innerHTML=h;document.getElementById('grid-catalogue').innerHTML=h;renderElevage('tout');}
-function renderElevage(sous){let f=produits.filter(p=>p.cat==='Élevage');if(sous!=='tout')f=f.filter(p=>p.sous===sous);document.getElementById('grid-elevage').innerHTML=f.map(p=>'<div class="prod"><img src="'+p.img+'"><div class="prod-body"><span class="badge">'+(p.sous||'Élevage')+'</span><h3>'+p.nom+'</h3><div><span class="price">'+p.prix.toLocaleString()+' F</span></div><button onclick="ajPanier('+p.id+')" style="width:100%;">🛒 Ajouter</button></div></div>').join('')||'<p>Aucun dans cette catégorie pour le moment.</p>';}
-function filtrerElevage(sous){renderElevage(sous);}
-function filtrer(c,b){filtre=c;document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');render();}
-function recherche(){let q=document.getElementById('recherche').value.toLowerCase();if(!q){render();return;}let r=produits.filter(p=>(p.nom+' '+p.cat+' '+p.desc).toLowerCase().includes(q));let h=r.map(p=>'<div class="prod"><img src="'+p.img+'"><div class="prod-body"><h3>'+p.nom+'</h3><div><span class="price">'+(p.prix? p.prix.toLocaleString()+' F':'Versement')+'</span></div><button onclick="ajPanier('+p.id+')" style="width:100%;">🛒 Ajouter</button></div></div>').join('');document.getElementById('grid-accueil').innerHTML=h;document.getElementById('grid-catalogue').innerHTML=h;if(q.includes('bus'))aller('bus');else if(q.includes('mecque')||q.includes('hajj')||q.includes('omra'))aller('mecque');else if(q.includes('sne')||q.includes('nig')||q.includes('eau'))aller('paiement');}
-function ajouterProduit(){let n=document.getElementById('new_nom').value;let pr=parseInt(document.getElementById('new_prix').value)||0;let c=document.getElementById('new_cat').value||'Boutique';if(!n){alert("Remplis Nom");return;}produits.push({id:Date.now(),nom:n,cat:c,prix:pr,comm:Math.round(pr*0.10),transport:500,img:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600",desc:"Produit vendeur"});localStorage.setItem("kandrevo_prod",JSON.stringify(produits));render();alert("✅ Produit ajouté !");}
-function ajPanier(id){let p=produits.find(x=>x.id===id);panier.push(p);localStorage.setItem("kandrevo_panier",JSON.stringify(panier));majPanier();alert("✅ "+p.nom+" ajouté au panier !");}
-function majPanier(){let t=panier.reduce((a,p)=>a+p.prix+p.comm+(p.transport||0),0);document.getElementById('panier-total').textContent=t.toLocaleString()+' F';document.getElementById('cartBadge').textContent=panier.length?('('+panier.length+')'):'';document.getElementById('panier-contenu').innerHTML=panier.length?panier.map((p,i)=>'<div class="card" style="display:flex;gap:10px;align-items:center;"><img src="'+p.img+'" style="width:70px;height:70px;object-fit:cover;border-radius:10px;"><div style="flex:1;"><b>'+p.nom+'</b><br><span class="price">'+p.prix.toLocaleString()+' F</span></div><button onclick="retPanier('+i+')" style="background:#FF5252;">X</button></div>').join(''):'<div class="card">Panier vide</div>';}
-function retPanier(i){panier.splice(i,1);localStorage.setItem("kandrevo_panier",JSON.stringify(panier));majPanier();}
-function viderPanier(){panier=[];localStorage.setItem("kandrevo_panier",JSON.stringify(panier));majPanier();}
-function commanderPanier(){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}if(!panier.length){alert("Panier vide.");return;}let t=panier.reduce((a,p)=>a+p.prix+p.comm+(p.transport||0),0);commandes.push({nom:user.nom,items:panier.map(p=>p.nom).join(', '),m:t});localStorage.setItem("kandrevo_cmd",JSON.stringify(commandes));alert("✅ Commande envoyée ! Total : "+t.toLocaleString()+" F");viderPanier();aller('compte');}
-function aller(page){if(page==='admin'&&!(user&&user.role==='admin')){ouvrirAdmin();return;}if(page!=='accueil'&&page!=='categories'&&!user&&page!=='panier'&&page!=='compte'){alert("🔒 Connexion obligatoire + Code WhatsApp.");aller('compte');return;}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let el=document.getElementById('p-'+page);if(el)el.classList.add('active');document.querySelectorAll('.bottomnav div').forEach(d=>d.classList.remove('active'));let nav=document.getElementById('nav-'+page);if(nav)nav.classList.add('active');if(page==='panier')majPanier();if(page==='compte')majCompte();if(page==='commandes')affCmd();window.scrollTo(0,0);}
-function majAcc(){if(user){document.getElementById('bonjour').textContent="👋 Bonjour "+user.nom+" ("+user.role+")";document.getElementById('zone-login').style.display='none';document.getElementById('zone-connecte').style.display='block';}else{document.getElementById('bonjour').textContent="👋 Bienvenue, connecte-toi";document.getElementById('zone-login').style.display='block';document.getElementById('zone-connecte').style.display='none';}verifierSiAdmin();}
-function majCompte(){document.getElementById('compte-info').innerHTML=user?'<h3>'+user.nom+'</h3><p>Rôle : '+user.role+'</p><p>Tél : '+user.tel+'</p><p>✅ Compte vérifié par code</p>':'<p>Connecte-toi.</p><button onclick="ouvrirLogin()">Se Connecter</button> <button class="btn-or" onclick="creerCompte(\'client\')">Créer Compte</button>';document.getElementById('mes-commandes').innerHTML=commandes.length?commandes.map(c=>'<div class="card">'+c.nom+' - '+c.items+' - <b>'+c.m.toLocaleString()+' F</b></div>').join(''):'Aucune commande';}
-function affCmd(){document.getElementById('tab1').innerHTML='<tr><th>Nom</th><th>Commande</th><th>Montant Total</th><th>Statut</th></tr>'+commandes.map(c=>'<tr><td>'+c.nom+'</td><td>'+c.items+'</td><td>'+c.m+' F</td><td>En attente</td></tr>').join('');}
-function deconnexion(){user=null;localStorage.removeItem("kandrevo_session");document.getElementById('cat-admin').style.display='none';majAcc();aller('accueil');}
-function demander(n){if(!user){alert("🔒 Connecte-toi.");aller('compte');return;}alert("Demande envoyée : "+n);}
-function demanderService(){let s=document.getElementById('s_type').value;let loc=document.getElementById('s_localite').value;if(!s){alert("Remplis Service");return;}alert("✅ Service réservé : "+s+"\nLocalité : "+loc);}
-function inscrire(){alert("✅ Inscription Formation enregistrée.");}
-function publierEmploi(){alert("✅ Emploi publié.");}
-function publierPub(){alert("✅ Publicité envoyée.");}
-function publierPart(){alert("✅ Demande Partenariat envoyée.");}
-function voirStats(){let users=JSON.parse(localStorage.getItem("kandrevo_users")||"[]");document.getElementById('stats').textContent="Commandes : "+commandes.length+" | Produits : "+produits.length+" | Clients : "+users.length;}
-render();majAcc();majPanier();majCompte();majStatuts();
-</script>
-</body>
-</html>
+let produits=[
+{name:"Mouton - 45 000 F",cat:"mouton",prix:"45 000 F",emoji:"🐑"},
+{name:"Vache - 250 000 F",cat:"vache",prix:"250 000 F",emoji:"🐄"},
+{name:"Gaz - 6 500 F",cat:"gaz",prix:"6 500 F",emoji:"
